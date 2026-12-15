@@ -15,7 +15,8 @@ export const app = feltkit({
   roles: {
     // Anyone using the app may search places and fetch map data (anonymous; rate-limited per caller below).
     member: ["artwork.*", "render.*", "files.read", "files.write"],
-    admin: ["configuration.*", "feltkit.operations.*", "artwork.*", "render.*", "files.*"],
+    // Operators: order events and reconciliation (the shared order service, feltkit/orders.ts).
+    admin: ["configuration.*", "feltkit.operations.*", "artwork.*", "render.*", "files.*", "orders.*"],
   },
   auth: {
     accounts: { roles: ["member"] },

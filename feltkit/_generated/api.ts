@@ -4,7 +4,8 @@ import { createApi } from "@feltdb/feltkit/client";
 import type * as app_module from "../app.js";
 import type * as artwork_module from "../artwork.js";
 import type * as geo_module from "../geo.js";
+import type * as orders_module from "../orders.js";
 import type * as render_module from "../render.js";
 
 /** Typed references to every query and mutation. Type-only imports: no backend code reaches the browser. */
-export const api = createApi<{ "app": typeof app_module; "artwork": typeof artwork_module; "geo": typeof geo_module; "render": typeof render_module }>();
+export const api = createApi<{ "app": typeof app_module; "artwork": typeof artwork_module; "geo": typeof geo_module; "orders": typeof orders_module; "render": typeof render_module }>();

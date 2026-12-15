@@ -19,7 +19,7 @@ Map data © OpenStreetMap contributors, available under the Open Database Licens
 | `native/` | **The app.** Expo / React Native screens (`App.tsx`), tabs Create · My Artwork · Orders · Settings. `native.json` declares the native modules (react-native-svg, safe-area, expo-file-system, expo-document-picker, expo-sharing). |
 | `native/screens/` | Create; Place flow (search → results → adjust → style → text → preview); Journey flow (GPX import via the document picker, or draw → details and stats → style → preview); My Artwork; Settings and Data & licences. |
 | `native/MapView.tsx` | The map view: the engine's scene drawn with react-native-svg, with pan, pinch, +/−, nudge buttons and tap-to-draw. |
-| `native/order/` | **The commerce integration point**: shells, no ordering logic. See below. |
+| `native/order/` | Order a print and the Orders tab, on the shared order service (docs/ordering.md). |
 | `shared/geo/` | The engine. Platform-independent: Web Mercator, bbox/extent, print sizes, GPX parsing, journey stats, Overpass query and parsing, clipping, coastline land/sea, styles, layout, text as outlines, scene, SVG, quality check. |
 | `shared/osm/client.ts` | Nominatim and Overpass client: identifying User-Agent, ≥ 1.1 s Nominatim spacing, serial Overpass requests. |
 | `feltkit/` | RoutePrint's FeltKit server and FeltDB: cached `geo:search`, `geo:reverse` and `geo:features`; `artwork:*`; and `render:print`, which produces full-resolution PNG or SVG print files through a streaming rasteriser with bounded memory. |
@@ -90,23 +90,13 @@ It still pans, zooms and shows the OSM attribution. See [docs/licensing.md](docs
 
 Fonts are under the SIL Open Font License 1.1 (`assets/fonts/`).
 
-## Ordering: provided by @feltdb/commerce (being built in the feltkit repo by the parent session)
+## Ordering: the shared physical-commerce service
 
-RoutePrint makes the artwork. It does not sell it.
+RoutePrint sells posters, fine art prints, canvases and framed prints of a map. It contains no checkout, payment, print
+vendor or order lifecycle: orders run through `defineOrderService` from `@feltdb/commerce/feltkit` (the same service
+Color Anything uses), and Prodigi is reached only through `@appport/prodigi`. RoutePrint supplies its products and
+prices (`shared/catalog.ts`), the map source kind rendered by the shared renderer (`feltkit/orders.ts`,
+`feltkit/render/composition.ts`) and the screens (`native/order/`).
 
-- There is no catalogue, pricing, checkout, payment, print vendor or order lifecycle in this repository, and there
-  must not be.
-- Ordering comes from `@feltdb/commerce`, which the parent session is building in the feltkit repo.
+Details, evidence (automated tests and the Prodigi sandbox run) and what is not yet verified: [docs/ordering.md](docs/ordering.md).
 
-The integration point is `native/order/`:
-
-- `OrderScreen({ compositionId })` is reached from Preview → **Order a print**, after the artwork is saved.
-- `OrdersTab()` is the **Orders** tab.
-- Both are shells today.
-- `native/order/artwork.ts` gives commerce what it needs:
-  - `describeArtwork(c)`: the display details;
-  - `printTargets(c, geo)`: every RoutePrint size with its exact 300 ppi area and a quality report;
-  - `usePrintFile().render(c, sizeId, area, format)`: saves the artwork and calls `render:print`, returning the
-    print file's id, URL, sha256 and dimensions.
-
-[native/order/README.md](native/order/README.md) has the contract.
