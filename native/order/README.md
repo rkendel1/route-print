@@ -32,4 +32,4 @@ orientation?, ppi?, area? }`. A commerce **server** module can call the same eng
 `feltkit/render/png.ts` (streams; memory bounded by the strip).
 
 Rules the commerce layer must keep: order the size and orientation the file was rendered for; never crop or rescale
-the file (the aspect is exact); keep "© OpenStreetMap contributors" visible (it is printed in the artwork).
+the file (the aspect is exact); keep "© OpenStreetMap contributors · openstreetmap.org/copyright" visible (it is printed in the artwork), and name the ODbL on the product page (docs/licensing.md).

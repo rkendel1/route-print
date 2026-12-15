@@ -15,7 +15,11 @@ import { journeyStats, type JourneyStats } from "./stats.js";
 import { STYLES, TYPOGRAPHY, type Palette } from "./styles.js";
 import { setText, type FontData } from "./text.js";
 
-export const ATTRIBUTION = "© OpenStreetMap contributors";
+/**
+ * Printed on every artwork. The OSMF attribution guidelines ask printed maps to carry the copyright URL in full
+ * (links cannot be followed on paper), so the credit names the URL as well as the contributors. See docs/licensing.md.
+ */
+export const ATTRIBUTION = "© OpenStreetMap contributors · openstreetmap.org/copyright";
 
 export type SceneOp =
   | { t: "rect"; x: number; y: number; w: number; h: number; fill: string; layer: string }

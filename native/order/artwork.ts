@@ -11,7 +11,7 @@
  *                               (artwork:save, then render:print), returning a URL to the file and its SHA-256
  *
  * The composition is the source of truth: the commerce layer must not alter it, and must order the size/orientation it
- * was rendered for. The file is a PNG (or SVG) with "© OpenStreetMap contributors" printed in it.
+ * was rendered for. The file is a PNG (or SVG) with "© OpenStreetMap contributors · openstreetmap.org/copyright" printed in it.
  */
 import { useAction, useMutation } from "@feltdb/feltkit/native";
 import { api } from "../../feltkit/_generated/api";

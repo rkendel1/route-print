@@ -61,7 +61,7 @@ export interface GeoData {
 }
 
 /** Road classes per detail level. Links (motorway_link, ...) go with their class. */
-const HIGHWAYS: Record<Detail, string[]> = {
+export const HIGHWAYS: Record<Detail, string[]> = {
   low: ["motorway", "trunk", "primary", "secondary", "motorway_link", "trunk_link", "primary_link"],
   medium: ["motorway", "trunk", "primary", "secondary", "tertiary", "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link", "residential", "unclassified", "living_street", "pedestrian", "road"],
   high: [

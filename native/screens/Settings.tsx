@@ -46,7 +46,7 @@ export function AttributionScreen() {
           <Text style={styles.big}>© OpenStreetMap contributors</Text>
           <Text style={styles.p}>
             Every street, river, coastline, park and railway in RoutePrint comes from OpenStreetMap, made by volunteers and available under the Open Database License (ODbL) 1.0. Every artwork carries
-            “© OpenStreetMap contributors” on the print itself.
+            “© OpenStreetMap contributors · openstreetmap.org/copyright” on the print itself: on paper the copyright address has to be written out.
           </Text>
           <Text style={styles.p}>Place search and names: Nominatim. Map geometry: the Overpass API. Both are run on OpenStreetMap's public servers; RoutePrint's server asks them once and keeps a copy, so your phone never calls them directly.</Text>
           <Text style={styles.p}>A print is a “Produced Work” under the ODbL: you may sell and share it, and it must credit OpenStreetMap, as it does.</Text>
