@@ -6,7 +6,9 @@ Expo) that makes print-ready map artwork:
 - **Places.** A city, neighbourhood, landmark or address, drawn from its real streets, water, parks and coastline.
 - **Journeys.** A run, ride, hike or trip from a GPX file, or drawn by tapping points, laid over its real map.
 
-All geography comes from **OpenStreetMap**. Places are found with Nominatim; map geometry comes from the Overpass API.
+All geography comes from **OpenStreetMap**. Places are found with Nominatim. Map geometry comes from Overture Maps'
+OSM-derived release (pinned, read directly from public GeoParquet; `shared/mapdata/overture.ts`), or from the Overpass
+API with `ROUTEPRINT_MAPDATA=overpass`.
 RoutePrint draws everything with its own deterministic engine. There are no map tiles, no third-party map styles, and
 no AI.
 
@@ -21,6 +23,7 @@ Map data © OpenStreetMap contributors, available under the Open Database Licens
 | `native/MapView.tsx` | The map view: the engine's scene drawn with react-native-svg, with pan, pinch, +/−, nudge buttons and tap-to-draw. |
 | `native/order/` | Order a print and the Orders tab, on the shared order service (docs/ordering.md). |
 | `shared/geo/` | The engine. Platform-independent: Web Mercator, bbox/extent, print sizes, GPX parsing, journey stats, Overpass query and parsing, clipping, coastline land/sea, styles, layout, text as outlines, scene, SVG, quality check. |
+| `shared/mapdata/overture.ts` | Overture Maps reader: the release's row-group index (`assets/overture/`, built by `scripts/overture/index.mts`), byte-range reads with retries, classification matching the Overpass path, polygons cut to the area. |
 | `shared/osm/client.ts` | Nominatim and Overpass client: identifying User-Agent, ≥ 1.1 s Nominatim spacing, serial Overpass requests. |
 | `feltkit/` | RoutePrint's FeltKit server and FeltDB: cached `geo:search`, `geo:reverse` and `geo:features`; `artwork:*`; and `render:print`, which produces full-resolution PNG or SVG print files through a streaming rasteriser with bounded memory. |
 | `tests/` | `feltkit test` suites. |
@@ -62,7 +65,7 @@ See [docs/rendering.md](docs/rendering.md) for the engine, the coastline rules a
 
 ### Why the map view is not a tile map
 
-The app's map view draws the OpenStreetMap geometry itself, from Overpass, in the artwork's own style. It is not a
+The app's map view draws the OpenStreetMap geometry itself, from the server's map data, in the artwork's own style. It is not a
 raster tile layer from tile.openstreetmap.org, for four reasons:
 
 - the preview is then exactly what prints;

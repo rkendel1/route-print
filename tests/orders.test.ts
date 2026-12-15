@@ -64,6 +64,7 @@ beforeEach(() => {
     PRODIGI_BASE_URL: prodigi.url,
     ROUTEPRINT_NOMINATIM_URL: osm.url,
     ROUTEPRINT_OVERPASS_URL: `${osm.url}/interpreter`,
+    ROUTEPRINT_MAPDATA: "overpass",
   });
 });
 

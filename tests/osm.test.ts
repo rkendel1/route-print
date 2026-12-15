@@ -12,6 +12,7 @@ test("the Overpass query is deterministic, bounded to the bbox, and widens with 
   assert.ok(low.endsWith("out geom qt;"));
   assert.ok(!low.includes("residential") && overpassQuery(bbox, "medium").includes("residential"));
   assert.ok(!overpassQuery(bbox, "medium").includes("footway") && overpassQuery(bbox, "high").includes("footway"));
+  assert.ok(overpassQuery(bbox, "high").includes(`["footway"!~"^(sidewalk|crossing)$"]`), "sidewalks and crossings are not fetched");
   assert.ok(low.includes('way["natural"="coastline"]'));
   assert.equal(suggestDetail(2000), "high");
   assert.equal(suggestDetail(10_000), "medium");

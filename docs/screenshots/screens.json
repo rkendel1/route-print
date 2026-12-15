@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15T01:10:04.109Z",
+  "at": "2026-12-15T01:49:13.279Z",
   "ok": true,
   "failure": null,
   "place": "Le Marais, Paris",
@@ -90,11 +90,7 @@
   "osmReplay": {
     "served": [
       "search le marais, paris",
-      "overpass high {\"south\":48.84284,\"west\":2.3359646,\"north\":48.877923,\"east\":2.3855194}",
-      "overpass high {\"south\":48.8517292,\"west\":2.3478578,\"north\":48.869034,\"east\":2.3736262}",
-      "reverse 40.769538,-73.972242",
-      "reverse 40.767686,-73.978591",
-      "overpass high {\"south\":40.7453695,\"west\":-74.0135898,\"north\":40.8218807,\"east\":-73.9196886}"
+      "reverse 40.767186,-73.977041"
     ],
     "misses": []
   }

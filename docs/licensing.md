@@ -112,6 +112,40 @@ Policy page: [Nominatim Usage Policy](https://operations.osmfoundation.org/polic
   - A city poster is typically 1–40 MB of JSON.
   - Measured figures are in `docs/evidence/real-data.json`, when Overpass was reachable.
 
+### Overture Maps (map geometry, production default since 2026-12-15)
+
+RoutePrint's server now reads its map geometry from [Overture Maps](https://overturemaps.org) by default
+(`ROUTEPRINT_MAPDATA=overture`; `overpass` remains available). Overture publishes OpenStreetMap-derived data as
+GeoParquet on public cloud storage (`overturemaps-us-west-2.s3.us-west-2.amazonaws.com`, AWS Open Data). RoutePrint
+reads byte ranges of it directly. Implementation: `shared/mapdata/overture.ts`; index: `scripts/overture/index.mts`.
+
+What was verified, from the data itself (release `2026-11-18.0`):
+- Every transportation segment, water, land-use and land row has a `sources` entry with `dataset: "OpenStreetMap"`
+  and `license: "ODbL-1.0"`, and keeps the OSM way or relation id (`record_id`, e.g. `w4039350@12`). RoutePrint keeps
+  that id on every line and area, as on the Overpass path.
+- Ocean polygons carry no `sources`. They are derived from OSM's coastline, but the row does not say so. That is
+  **unverified** from the data alone. Overture's documentation should be checked (below).
+
+Why this source is used for production:
+- **Capacity.** There is no query server and no usage policy to stay under. The files are served by the storage
+  provider at whatever rate is needed. The public Overpass instance is not for commercial use (above), and it was
+  unreachable from this build environment.
+- **Reproducibility.** A release is immutable. An artwork records `overture:<release> bbox=… detail=…`, so the same
+  print can be drawn again from the same data. Cached areas never go stale.
+- **Cost.** Reads are public and free of charge to the reader. A city area touches 4–5 files and about 14 row groups
+  (`docs/evidence/real-data.json`, `mapData.reads`). Each file's ~2 MB footer is read once and kept.
+
+Obligations:
+- **Attribution.** The OSM credit stays exactly as below, because the data is OSM's under the ODbL. Overture asks to
+  be credited as well. Its exact requested wording was **not** checked: docs.overturemaps.org could not be opened
+  from this environment. Before launch, read Overture's attribution page and add its line ("© Overture Maps
+  Foundation" or as specified) to the print and the product page, if required.
+- **Share-alike.** As for Overpass: the stored release, box and geometry per artwork answer a request for the data
+  behind a print.
+- **Upgrades.** Changing `OVERTURE_RELEASE` is a data upgrade. Rebuild the index (`scripts/overture/index.mts`), run
+  `npm run evidence` and compare. Overture removes old releases after some months, so a pinned release must be moved
+  forward on a schedule.
+
 ### Raster tiles (tile.openstreetmap.org): not used
 
 - The [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) says: "Offline use is not permitted on
@@ -137,6 +171,7 @@ Both public services are run by volunteers for light use. A commercial app with 
   dataset under the Open Database License" and need "© OpenStreetMap" credit ([Protomaps FAQ](https://protomaps.com/faq),
   [Protomaps](https://protomaps.com/)). It is an option if a raster/vector *preview* map is wanted later. The vector
   tiles are generalised, so they suit previews better than prints.
+- **Overture Maps** (above) replaces Overpass for geometry with no server to run. It is the default.
 - RoutePrint's server reads both base URLs from `ROUTEPRINT_NOMINATIM_URL` and `ROUTEPRINT_OVERPASS_URL`, so
   pointing it at a self-hosted or paid instance needs no code change.
 
@@ -179,7 +214,8 @@ texts in `assets/fonts/`). The OFL allows embedding in documents and products. P
 
 **RoutePrint uses** OpenStreetMap data only:
 
-- Nominatim for search and reverse, Overpass for geometry.
+- Nominatim for search and reverse.
+- Geometry from Overture Maps' OSM-derived release (default), or from Overpass.
 - Both are called from RoutePrint's server only, with an identifying User-Agent, ≥ 1.1 s spacing for Nominatim,
   serial Overpass requests, and 30-day caches.
 - Rendering uses its own engine: no tiles, no third-party map styles, no imagery, no elevation model.
@@ -192,8 +228,12 @@ License (openstreetmap.org/copyright)".
 
 **Production blockers:**
 
-1. **Overpass capacity.** The public overpass-api.de instance is not for commercial traffic. Run a RoutePrint Overpass
-   instance (from Geofabrik extracts or the planet) or buy a hosted one. Then set `ROUTEPRINT_OVERPASS_URL`.
+1. **Geometry capacity: resolved.** Overture Maps is the default geometry source. Remaining items:
+   - confirm Overture's attribution wording;
+   - confirm the ocean polygons' provenance;
+   - schedule release upgrades.
+
+   Overpass is needed only if `ROUTEPRINT_MAPDATA=overpass` is chosen.
 2. **Geocoding capacity.** The public Nominatim allows at most 1 request per second for the whole app, and only for
    light use. Use a commercial OSM geocoder or a self-hosted Nominatim, then set `ROUTEPRINT_NOMINATIM_URL`.
 3. **ODbL share-alike requests.** Have a documented way to answer a request for the data behind a print: the stored

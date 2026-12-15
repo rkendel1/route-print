@@ -66,7 +66,7 @@ export function PlaceSearchScreen() {
 
 const styles = StyleSheet.create({
   bar: { flexDirection: "row", gap: 10, padding: 16, paddingBottom: 4, alignItems: "center" },
-  input: { flex: 3, backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.line, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: C.ink },
+  input: { flex: 3, minWidth: 0, backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.line, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: C.ink },
   row: { backgroundColor: C.card, borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line },
   name: { fontSize: 17, fontWeight: "600", color: C.ink },
   detail: { fontSize: 14, color: C.muted, marginTop: 2 },

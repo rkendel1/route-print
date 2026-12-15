@@ -1,7 +1,158 @@
 {
-  "generatedAt": "2026-12-15T00:36:25.906Z",
+  "generatedAt": "2026-12-15T01:49:13.839Z",
   "node": "v22.23.5",
   "userAgent": "RoutePrint/0.1 (+https://github.com/rkendel1/route-print)",
+  "mapData": {
+    "source": "overture",
+    "release": "2026-11-18.0",
+    "licence": "ODbL 1.0 (OSM-derived themes), © OpenStreetMap contributors",
+    "reads": [
+      {
+        "query": "overture:2026-11-18.0 bbox=40.7400213,-74.007531,40.7758852,-73.9635328 detail=high",
+        "files": 6,
+        "rowGroups": 19,
+        "rowsRead": 379664,
+        "rowsInBox": 16111,
+        "ms": 5585
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=40.6964492,-74.0609574,40.819411,-73.9101064 detail=medium",
+        "files": 6,
+        "rowGroups": 29,
+        "rowsRead": 566722,
+        "rowsInBox": 126052,
+        "ms": 6220
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=48.8511594,2.3477157,48.8696037,2.3737683 detail=high",
+        "files": 4,
+        "rowGroups": 14,
+        "rowsRead": 257232,
+        "rowsInBox": 11278,
+        "ms": 2658
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=48.8347594,2.3245579,48.8859935,2.3969261 detail=medium",
+        "files": 4,
+        "rowGroups": 23,
+        "rowsRead": 448169,
+        "rowsInBox": 86702,
+        "ms": 4298
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=37.7623153,-122.4376426,37.8135494,-122.3773976 detail=medium",
+        "files": 5,
+        "rowGroups": 14,
+        "rowsRead": 260190,
+        "rowsInBox": 23471,
+        "ms": 3595
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=37.7213053,-122.4858387,37.8545138,-122.3292015 detail=medium",
+        "files": 5,
+        "rowGroups": 17,
+        "rowsRead": 311012,
+        "rowsInBox": 61674,
+        "ms": 4067
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=43.0586142,11.6560944,43.0944781,11.7017208 detail=high",
+        "files": 5,
+        "rowGroups": 13,
+        "rowsRead": 258097,
+        "rowsInBox": 853,
+        "ms": 5190
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=43.0047835,11.5876546,43.1482388,11.7701606 detail=medium",
+        "files": 5,
+        "rowGroups": 15,
+        "rowsRead": 299677,
+        "rowsInBox": 7635,
+        "ms": 5170
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=45.427033,12.3237336,45.4473469,12.345446 detail=high",
+        "files": 7,
+        "rowGroups": 14,
+        "rowsRead": 270246,
+        "rowsInBox": 5086,
+        "ms": 3989
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=45.4086179,12.3040567,45.4657508,12.3651229 detail=medium",
+        "files": 7,
+        "rowGroups": 16,
+        "rowsRead": 304044,
+        "rowsInBox": 11901,
+        "ms": 4019
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=42.348696,-71.0652807,42.3629792,-71.0459523 detail=high",
+        "files": 5,
+        "rowGroups": 14,
+        "rowsRead": 272592,
+        "rowsInBox": 4057,
+        "ms": 4783
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=42.3367911,-71.0813877,42.3748797,-71.0298453 detail=high",
+        "files": 5,
+        "rowGroups": 14,
+        "rowsRead": 272592,
+        "rowsInBox": 19732,
+        "ms": 10629
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=40.7627813,-73.9919134,40.8039686,-73.941365 detail=medium",
+        "files": 6,
+        "rowGroups": 16,
+        "rowsRead": 309260,
+        "rowsInBox": 17790,
+        "ms": 4527
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=37.8531233,-122.6478323,37.9371888,-122.5488377 detail=medium",
+        "files": 5,
+        "rowGroups": 10,
+        "rowsRead": 173045,
+        "rowsInBox": 2382,
+        "ms": 3690
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=37.7118765,-122.4858387,37.8639264,-122.3292015 detail=medium",
+        "files": 5,
+        "rowGroups": 18,
+        "rowsRead": 326539,
+        "rowsInBox": 66765,
+        "ms": 5656
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=48.8511594,2.3477157,48.8696037,2.3737683 detail=high",
+        "files": 4,
+        "rowGroups": 14,
+        "rowsRead": 257232,
+        "rowsInBox": 11278,
+        "ms": 3460
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=40.7627813,-73.9919134,40.8039686,-73.941365 detail=medium",
+        "files": 6,
+        "rowGroups": 16,
+        "rowsRead": 309260,
+        "rowsInBox": 17790,
+        "ms": 3829
+      },
+      {
+        "query": "overture:2026-11-18.0 bbox=37.8495927,-122.6478323,37.9407157,-122.5488377 detail=medium",
+        "files": 5,
+        "rowGroups": 10,
+        "rowsRead": 173045,
+        "rowsInBox": 2521,
+        "ms": 2749
+      }
+    ]
+  },
   "places": [
     {
       "slug": "manhattan",
@@ -26,8 +177,265 @@
         "osmId": 7340060,
         "displayName": "Manhattan Community Board 5, Manhattan, New York County, New York, United States"
       },
-      "renders": [],
-      "error": "OpenStreetMap could not be reached: fetch failed"
+      "renders": [
+        {
+          "label": "close",
+          "groundSpanM": 3500,
+          "detail": "high",
+          "overpassQuery": "overture:2026-11-18.0 bbox=40.7400213,-74.007531,40.7758852,-73.9635328 detail=high",
+          "fetchedBBox": {
+            "south": 40.7400213,
+            "west": -74.007531,
+            "north": 40.7758852,
+            "east": -73.9635328
+          },
+          "fetchedAt": "2026-12-15T01:49:20.531Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 5585,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 5587,
+            "areas": 1166,
+            "coastlines": 0,
+            "residential": 599,
+            "motorway": 78,
+            "secondary": 587,
+            "service": 600,
+            "primary": 447,
+            "tertiary": 50,
+            "path": 3116,
+            "trunk": 62,
+            "rail": 47,
+            "river": 1,
+            "area:water": 65,
+            "area:park": 1072,
+            "area:wood": 17,
+            "area:beach": 12
+          },
+          "extent": {
+            "rendered": {
+              "south": 40.74103634367088,
+              "west": -74.00628576133225,
+              "north": 40.774870151315476,
+              "east": -73.96477803866773
+            },
+            "independent": {
+              "south": 40.74103634367086,
+              "west": -74.00628576133225,
+              "north": 40.77487015131545,
+              "east": -73.96477803866773
+            },
+            "maxCornerErrorDeg": 2.842170943040401e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Broadway",
+              "found": true,
+              "asInData": "Broadway",
+              "ways": [
+                35027226,
+                35027229,
+                35027232,
+                195743141,
+                196116975
+              ]
+            },
+            {
+              "name": "Park Avenue",
+              "found": true,
+              "asInData": "Park Avenue",
+              "ways": [
+                5673380,
+                22916381,
+                44165027,
+                44165030,
+                46240204
+              ]
+            },
+            {
+              "name": "Lexington Avenue",
+              "found": true,
+              "asInData": "Lexington Avenue",
+              "ways": [
+                196117039,
+                420496091,
+                420496091,
+                458166896,
+                458166896
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:8 700",
+            "scaleDenominator": 8739,
+            "groundSpanM": 3500,
+            "metresPerMm": 8.74,
+            "inkCoverage": 0.0996,
+            "features": 5259,
+            "thinnestStrokePt": 0.356,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 56,
+          "png": {
+            "file": "docs/samples/manhattan-close.png",
+            "bytes": 704024,
+            "ms": 441,
+            "sha256": "a017fc5c64138744b96b26f1c182fa98e1b3d201fa08f2ee4e28392e763b464f"
+          },
+          "svg": {
+            "file": "docs/samples/manhattan-close.svg",
+            "bytes": 431751,
+            "sha256": "be473a839dc6d59b3057101416fd88b733a22ef54463af5f6d2954f6891e8134",
+            "committed": true
+          }
+        },
+        {
+          "label": "wide",
+          "groundSpanM": 12000,
+          "detail": "medium",
+          "overpassQuery": "overture:2026-11-18.0 bbox=40.6964492,-74.0609574,40.819411,-73.9101064 detail=medium",
+          "fetchedBBox": {
+            "south": 40.6964492,
+            "west": -74.0609574,
+            "north": 40.819411,
+            "east": -73.9101064
+          },
+          "fetchedAt": "2026-12-15T01:49:27.260Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 6220,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 19793,
+            "areas": 11668,
+            "coastlines": 0,
+            "residential": 10267,
+            "motorway": 677,
+            "secondary": 3313,
+            "trunk": 249,
+            "primary": 2593,
+            "tertiary": 1732,
+            "rail": 825,
+            "stream": 83,
+            "river": 54,
+            "area:water": 216,
+            "area:park": 11087,
+            "area:wood": 292,
+            "area:beach": 73
+          },
+          "extent": {
+            "rendered": {
+              "south": 40.699929286296594,
+              "west": -74.05668799599633,
+              "north": 40.815930907845534,
+              "east": -73.91437580400367
+            },
+            "independent": {
+              "south": 40.69992928629654,
+              "west": -74.05668799599633,
+              "north": 40.815930907845505,
+              "east": -73.91437580400367
+            },
+            "maxCornerErrorDeg": 5.684341886080802e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Broadway",
+              "found": true,
+              "asInData": "Broadway",
+              "ways": [
+                5669742,
+                5677884,
+                5679067,
+                5679067,
+                5705871
+              ]
+            },
+            {
+              "name": "Park Avenue",
+              "found": true,
+              "asInData": "Park Avenue",
+              "ways": [
+                5673380,
+                5673406,
+                5699658,
+                5699658,
+                5699658
+              ]
+            },
+            {
+              "name": "Lexington Avenue",
+              "found": true,
+              "asInData": "Lexington Avenue",
+              "ways": [
+                5671472,
+                22898210,
+                194933371,
+                194933372,
+                194933372
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:30 000",
+            "scaleDenominator": 29962,
+            "groundSpanM": 12000,
+            "metresPerMm": 29.96,
+            "inkCoverage": 0.1486,
+            "features": 18182,
+            "thinnestStrokePt": 0.4,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 118,
+          "png": {
+            "file": "docs/samples/manhattan-wide.png",
+            "bytes": 1011537,
+            "ms": 530,
+            "sha256": "846ebfa9f40df408046151c60b5a57410eff260217c3d71be5694bac1e6c2135"
+          },
+          "svg": {
+            "file": "docs/samples/manhattan-wide.svg",
+            "bytes": 1404994,
+            "sha256": "20e69d296b003a238bc9d5d896f3b445834dad684b1eb0d1a34f18375387a459",
+            "committed": true
+          }
+        }
+      ]
     },
     {
       "slug": "le-marais",
@@ -52,8 +460,261 @@
         "osmId": 2189886,
         "displayName": "Quartier des Archives, 3rd Arrondissement, Paris, Ile-de-France, Metropolitan France, 75003, France"
       },
-      "renders": [],
-      "error": "OpenStreetMap could not be reached: fetch failed"
+      "renders": [
+        {
+          "label": "close",
+          "groundSpanM": 1800,
+          "detail": "high",
+          "overpassQuery": "overture:2026-11-18.0 bbox=48.8511594,2.3477157,48.8696037,2.3737683 detail=high",
+          "fetchedBBox": {
+            "south": 48.8511594,
+            "west": 2.3477157,
+            "north": 48.8696037,
+            "east": 2.3737683
+          },
+          "fetchedAt": "2026-12-15T01:49:31.694Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 2658,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 3643,
+            "areas": 324,
+            "coastlines": 0,
+            "residential": 733,
+            "tertiary": 116,
+            "primary": 92,
+            "secondary": 94,
+            "service": 152,
+            "path": 2438,
+            "river": 10,
+            "rail": 8,
+            "area:park": 301,
+            "area:water": 18,
+            "area:wood": 5
+          },
+          "extent": {
+            "rendered": {
+              "south": 48.85168142185808,
+              "west": 2.348453073254249,
+              "north": 48.86908166587535,
+              "east": 2.3730309267457512
+            },
+            "independent": {
+              "south": 48.851681421858075,
+              "west": 2.348453073254249,
+              "north": 48.869081665875335,
+              "east": 2.3730309267457512
+            },
+            "maxCornerErrorDeg": 1.4210854715202004e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Rue des Rosiers",
+              "found": true,
+              "asInData": "Rue des Rosiers",
+              "ways": [
+                23071686,
+                23071694,
+                220442415,
+                220442418,
+                576429484
+              ]
+            },
+            {
+              "name": "Rue de Rivoli",
+              "found": true,
+              "asInData": "Rue de Rivoli",
+              "ways": [
+                4527645,
+                55151925,
+                55151925,
+                171879421,
+                173292034
+              ]
+            },
+            {
+              "name": "Rue Vieille du Temple",
+              "found": true,
+              "asInData": "Rue Vieille du Temple",
+              "ways": [
+                28681308,
+                28681308,
+                28681308,
+                60208514,
+                60208514
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:4 500",
+            "scaleDenominator": 4494,
+            "groundSpanM": 1800,
+            "metresPerMm": 4.49,
+            "inkCoverage": 0.0664,
+            "features": 3551,
+            "thinnestStrokePt": 0.41,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 34,
+          "png": {
+            "file": "docs/samples/le-marais-close.png",
+            "bytes": 882041,
+            "ms": 391,
+            "sha256": "f04e6e4a5a1c609062cd7e382f3d9db43cc2a49975d6865ee8881817cdf9777f"
+          },
+          "svg": {
+            "file": "docs/samples/le-marais-close.svg",
+            "bytes": 357352,
+            "sha256": "a093d2fd1fc0e87c8fbe8dad712a7b28486074c715636fa1bec8a56ddb0aba3e",
+            "committed": true
+          }
+        },
+        {
+          "label": "wide",
+          "groundSpanM": 5000,
+          "detail": "medium",
+          "overpassQuery": "overture:2026-11-18.0 bbox=48.8347594,2.3245579,48.8859935,2.3969261 detail=medium",
+          "fetchedBBox": {
+            "south": 48.8347594,
+            "west": 2.3245579,
+            "north": 48.8859935,
+            "east": 2.3969261
+          },
+          "fetchedAt": "2026-12-15T01:49:36.423Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 4298,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 6792,
+            "areas": 2506,
+            "coastlines": 0,
+            "secondary": 643,
+            "tertiary": 610,
+            "residential": 4116,
+            "primary": 710,
+            "rail": 667,
+            "river": 37,
+            "trunk": 2,
+            "stream": 7,
+            "area:water": 143,
+            "area:park": 2263,
+            "area:wood": 95,
+            "area:beach": 5
+          },
+          "extent": {
+            "rendered": {
+              "south": 48.836209459865394,
+              "west": 2.3266060923729133,
+              "north": 48.88454347141165,
+              "east": 2.3948779076270865
+            },
+            "independent": {
+              "south": 48.83620945986539,
+              "west": 2.3266060923729133,
+              "north": 48.88454347141165,
+              "east": 2.3948779076270865
+            },
+            "maxCornerErrorDeg": 7.105427357601002e-15,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Rue des Rosiers",
+              "found": true,
+              "asInData": "Rue des Rosiers",
+              "ways": [
+                23071686,
+                23071694,
+                220442415,
+                220442418,
+                576429484
+              ]
+            },
+            {
+              "name": "Rue de Rivoli",
+              "found": true,
+              "asInData": "Rue de Rivoli",
+              "ways": [
+                54931350,
+                54931350,
+                54931350,
+                54931350,
+                54931350
+              ]
+            },
+            {
+              "name": "Rue Vieille du Temple",
+              "found": true,
+              "asInData": "Rue Vieille du Temple",
+              "ways": [
+                28681308,
+                28681308,
+                28681308,
+                60208514,
+                60208514
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:12 500",
+            "scaleDenominator": 12484,
+            "groundSpanM": 5000,
+            "metresPerMm": 12.48,
+            "inkCoverage": 0.0896,
+            "features": 8266,
+            "thinnestStrokePt": 0.5,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 52,
+          "png": {
+            "file": "docs/samples/le-marais-wide.png",
+            "bytes": 1106983,
+            "ms": 469,
+            "sha256": "ec3bb2a884cb475baae2eb4e6ad2edf2784a2775ab23109b9bc1ab200817aca9"
+          },
+          "svg": {
+            "file": "docs/samples/le-marais-wide.svg",
+            "bytes": 811105,
+            "sha256": "46f70ae33fa4d296fdb715b096e3b2084fbd3b837a52da47ce989aa96d8f9981",
+            "committed": true
+          }
+        }
+      ]
     },
     {
       "slug": "san-francisco",
@@ -78,8 +739,306 @@
         "osmId": 4609282250,
         "displayName": "Tenderloin, San Francisco, California, 94102, United States"
       },
-      "renders": [],
-      "error": "OpenStreetMap could not be reached: fetch failed"
+      "renders": [
+        {
+          "label": "close",
+          "groundSpanM": 5000,
+          "detail": "medium",
+          "overpassQuery": "overture:2026-11-18.0 bbox=37.7623153,-122.4376426,37.8135494,-122.3773976 detail=medium",
+          "fetchedBBox": {
+            "south": 37.7623153,
+            "west": -122.4376426,
+            "north": 37.8135494,
+            "east": -122.3773976
+          },
+          "fetchedAt": "2026-12-15T01:49:41.654Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 3595,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 4242,
+            "areas": 1026,
+            "coastlines": 0,
+            "residential": 1796,
+            "motorway": 71,
+            "tertiary": 803,
+            "secondary": 1013,
+            "primary": 289,
+            "trunk": 106,
+            "rail": 164,
+            "area:water": 19,
+            "area:park": 983,
+            "area:wood": 18,
+            "area:beach": 6
+          },
+          "extent": {
+            "rendered": {
+              "south": 37.763765343011826,
+              "west": -122.43593758140487,
+              "north": 37.81209935354162,
+              "east": -122.37910261859511
+            },
+            "independent": {
+              "south": 37.76376534301186,
+              "west": -122.43593758140487,
+              "north": 37.812099353541655,
+              "east": -122.37910261859514
+            },
+            "maxCornerErrorDeg": 3.552713678800501e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Market Street",
+              "found": true,
+              "asInData": "Market Street",
+              "ways": [
+                8921413,
+                8921413,
+                27147677,
+                87554932,
+                120257667
+              ]
+            },
+            {
+              "name": "Lombard Street",
+              "found": true,
+              "asInData": "Lombard Street",
+              "ways": [
+                23157849,
+                23876482,
+                23924508,
+                85562490,
+                85562500
+              ]
+            },
+            {
+              "name": "Van Ness Avenue",
+              "found": true,
+              "asInData": "Van Ness Avenue",
+              "ways": [
+                8919475,
+                24007947,
+                26987989,
+                84654228,
+                85644903
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [
+            {
+              "lat": 37.812,
+              "lon": -122.44,
+              "want": "water",
+              "got": null,
+              "ok": null
+            },
+            {
+              "lat": 37.788,
+              "lon": -122.42,
+              "want": "land",
+              "got": "#f1ede4",
+              "ok": true
+            },
+            {
+              "lat": 37.8125,
+              "lon": -122.39,
+              "want": "water",
+              "got": null,
+              "ok": null
+            }
+          ],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:12 500",
+            "scaleDenominator": 12484,
+            "groundSpanM": 5000,
+            "metresPerMm": 12.48,
+            "inkCoverage": 0.0652,
+            "features": 4930,
+            "thinnestStrokePt": 0.55,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 42,
+          "png": {
+            "file": "docs/samples/san-francisco-close.png",
+            "bytes": 642003,
+            "ms": 375,
+            "sha256": "5bcd2a5067522d6bdd5db0cc61bcffefcd3052fe18c4e450c1ad29197137f807"
+          },
+          "svg": {
+            "file": "docs/samples/san-francisco-close.svg",
+            "bytes": 532386,
+            "sha256": "6df5162388ba50a4f170c9ce06bd2112c2b37a87d45fb5531251f1af26f2a19a",
+            "committed": true
+          }
+        },
+        {
+          "label": "wide",
+          "groundSpanM": 13000,
+          "detail": "medium",
+          "overpassQuery": "overture:2026-11-18.0 bbox=37.7213053,-122.4858387,37.8545138,-122.3292015 detail=medium",
+          "fetchedBBox": {
+            "south": 37.7213053,
+            "west": -122.4858387,
+            "north": 37.8545138,
+            "east": -122.3292015
+          },
+          "fetchedAt": "2026-12-15T01:49:46.274Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 4067,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 14125,
+            "areas": 4005,
+            "coastlines": 0,
+            "residential": 8232,
+            "secondary": 2042,
+            "tertiary": 1963,
+            "primary": 1021,
+            "motorway": 251,
+            "trunk": 225,
+            "rail": 346,
+            "stream": 44,
+            "river": 1,
+            "area:water": 68,
+            "area:wood": 144,
+            "area:beach": 50,
+            "area:park": 3743
+          },
+          "extent": {
+            "rendered": {
+              "south": 37.725075376952354,
+              "west": -122.48140555165263,
+              "north": 37.85074379576928,
+              "east": -122.33363464834736
+            },
+            "independent": {
+              "south": 37.7250753769524,
+              "west": -122.48140555165266,
+              "north": 37.850743795769304,
+              "east": -122.33363464834736
+            },
+            "maxCornerErrorDeg": 4.263256414560601e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Market Street",
+              "found": true,
+              "asInData": "Market Street",
+              "ways": [
+                8921413,
+                8921413,
+                8921489,
+                27028707,
+                27147677
+              ]
+            },
+            {
+              "name": "Lombard Street",
+              "found": true,
+              "asInData": "Lombard Street",
+              "ways": [
+                8922429,
+                23157849,
+                23876482,
+                23924508,
+                24007958
+              ]
+            },
+            {
+              "name": "Van Ness Avenue",
+              "found": true,
+              "asInData": "Van Ness Avenue",
+              "ways": [
+                8919475,
+                24007947,
+                26987989,
+                84654228,
+                85644903
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [
+            {
+              "lat": 37.812,
+              "lon": -122.44,
+              "want": "water",
+              "got": "#1e4a66",
+              "ok": true
+            },
+            {
+              "lat": 37.788,
+              "lon": -122.42,
+              "want": "land",
+              "got": "#f1ede4",
+              "ok": true
+            },
+            {
+              "lat": 37.8125,
+              "lon": -122.39,
+              "want": "water",
+              "got": "#1e4a66",
+              "ok": true
+            }
+          ],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:32 500",
+            "scaleDenominator": 32459,
+            "groundSpanM": 13000,
+            "metresPerMm": 32.46,
+            "inkCoverage": 0.0612,
+            "features": 16240,
+            "thinnestStrokePt": 0.4,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 123,
+          "png": {
+            "file": "docs/samples/san-francisco-wide.png",
+            "bytes": 665412,
+            "ms": 481,
+            "sha256": "fc7bd657484655705ba4d733df0cb6b244633ccc9ff706465b07a84c90bf5f0b"
+          },
+          "svg": {
+            "file": "docs/samples/san-francisco-wide.svg",
+            "bytes": 1430706,
+            "sha256": "f5fcf100614b2cb554c1c3dbc946fd42501c5b0d78bb4cc608d787489c950058",
+            "committed": true
+          }
+        }
+      ]
     },
     {
       "slug": "pienza",
@@ -104,8 +1063,211 @@
         "osmId": 13068219096,
         "displayName": "Podere San Giuseppe, Pienza, Unione dei Comuni Valdichiana Senese, Siena, Tuscany, 53026, Italy"
       },
-      "renders": [],
-      "error": "OpenStreetMap could not be reached: fetch failed"
+      "renders": [
+        {
+          "label": "close",
+          "groundSpanM": 3500,
+          "detail": "high",
+          "overpassQuery": "overture:2026-11-18.0 bbox=43.0586142,11.6560944,43.0944781,11.7017208 detail=high",
+          "fetchedBBox": {
+            "south": 43.0586142,
+            "west": 11.6560944,
+            "north": 43.0944781,
+            "east": 11.7017208
+          },
+          "fetchedAt": "2026-12-15T01:49:53.456Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 5190,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 532,
+            "areas": 38,
+            "coastlines": 0,
+            "service": 121,
+            "primary": 32,
+            "residential": 153,
+            "path": 113,
+            "secondary": 37,
+            "tertiary": 2,
+            "stream": 74,
+            "area:park": 11,
+            "area:water": 19,
+            "area:wood": 8
+          },
+          "extent": {
+            "rendered": {
+              "south": 43.05962926103095,
+              "west": 11.657385672207102,
+              "north": 43.09346306874013,
+              "east": 11.700429527792899
+            },
+            "independent": {
+              "south": 43.05962926103096,
+              "west": 11.657385672207102,
+              "north": 43.09346306874012,
+              "east": 11.700429527792899
+            },
+            "maxCornerErrorDeg": 1.4210854715202004e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Corso il Rossellino",
+              "found": true,
+              "asInData": "Corso Il Rossellino",
+              "ways": [
+                424941352,
+                424941352,
+                424941352,
+                424941352,
+                424941352
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:8 700",
+            "scaleDenominator": 8739,
+            "groundSpanM": 3500,
+            "metresPerMm": 8.74,
+            "inkCoverage": 0.0141,
+            "features": 543,
+            "thinnestStrokePt": 0.321,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 17,
+          "png": {
+            "file": "docs/samples/pienza-close.png",
+            "bytes": 257219,
+            "ms": 274,
+            "sha256": "d211be68254ffcaf6c4c16170722da307d50627a928c29fe2a18ea2660acd138"
+          },
+          "svg": {
+            "file": "docs/samples/pienza-close.svg",
+            "bytes": 121175,
+            "sha256": "c0dc6152f7998d16bfd209e00adc15dec5eea4ce79ff56de031ac5ba22cea795",
+            "committed": true
+          }
+        },
+        {
+          "label": "wide",
+          "groundSpanM": 14000,
+          "detail": "medium",
+          "overpassQuery": "overture:2026-11-18.0 bbox=43.0047835,11.5876546,43.1482388,11.7701606 detail=medium",
+          "fetchedBBox": {
+            "south": 43.0047835,
+            "west": 11.5876546,
+            "north": 43.1482388,
+            "east": 11.7701606
+          },
+          "fetchedAt": "2026-12-15T01:49:58.924Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 5170,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 2326,
+            "areas": 678,
+            "coastlines": 0,
+            "primary": 104,
+            "secondary": 124,
+            "tertiary": 37,
+            "residential": 641,
+            "river": 6,
+            "stream": 1412,
+            "rail": 2,
+            "area:wood": 185,
+            "area:park": 280,
+            "area:water": 212,
+            "area:beach": 1
+          },
+          "extent": {
+            "rendered": {
+              "south": 43.00884352462173,
+              "west": 11.592819888828412,
+              "north": 43.144178751749564,
+              "east": 11.764995311171589
+            },
+            "independent": {
+              "south": 43.00884352462172,
+              "west": 11.592819888828412,
+              "north": 43.14417875174956,
+              "east": 11.764995311171589
+            },
+            "maxCornerErrorDeg": 1.4210854715202004e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Corso il Rossellino",
+              "found": true,
+              "asInData": "Corso Il Rossellino",
+              "ways": [
+                424941352,
+                424941352,
+                424941352,
+                424941352,
+                424941352
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:35 000",
+            "scaleDenominator": 34956,
+            "groundSpanM": 14000,
+            "metresPerMm": 34.96,
+            "inkCoverage": 0.0214,
+            "features": 2603,
+            "thinnestStrokePt": 0.4,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 41,
+          "png": {
+            "file": "docs/samples/pienza-wide.png",
+            "bytes": 571360,
+            "ms": 398,
+            "sha256": "fca17989ed7af9e1b7429b6063fae6aaf58089069bd22ab40621f581bdadb920"
+          },
+          "svg": {
+            "file": "docs/samples/pienza-wide.svg",
+            "bytes": 720918,
+            "sha256": "3428b2aa42771e219f44b9b5e7bfc75d7e28d89ed285a160a8d136cc372af04f",
+            "committed": true
+          }
+        }
+      ]
     },
     {
       "slug": "venice",
@@ -130,8 +1292,214 @@
         "osmId": 6628638,
         "displayName": "Venezia-Murano-Burano, Burano, Venice, Venezia, Veneto, 30142, Italy"
       },
-      "renders": [],
-      "error": "OpenStreetMap could not be reached: fetch failed"
+      "renders": [
+        {
+          "label": "close",
+          "groundSpanM": 1600,
+          "detail": "high",
+          "overpassQuery": "overture:2026-11-18.0 bbox=45.427033,12.3237336,45.4473469,12.345446 detail=high",
+          "fetchedBBox": {
+            "south": 45.427033,
+            "west": 12.3237336,
+            "north": 45.4473469,
+            "east": 12.345446
+          },
+          "fetchedAt": "2026-12-15T01:50:04.462Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 3989,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 3573,
+            "areas": 229,
+            "coastlines": 0,
+            "residential": 2101,
+            "river": 151,
+            "path": 1317,
+            "service": 4,
+            "area:water": 132,
+            "area:park": 97
+          },
+          "extent": {
+            "rendered": {
+              "south": 45.427607956739905,
+              "west": 12.324348076702435,
+              "north": 45.446772016137224,
+              "east": 12.344831523297566
+            },
+            "independent": {
+              "south": 45.427607956739934,
+              "west": 12.324348076702435,
+              "north": 45.446772016137245,
+              "east": 12.344831523297566
+            },
+            "maxCornerErrorDeg": 2.842170943040401e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Strada Nova",
+              "found": true,
+              "asInData": "Strada Nova",
+              "ways": [
+                1362613017
+              ]
+            },
+            {
+              "name": "Canal Grande",
+              "found": true,
+              "asInData": "Canal Grande",
+              "ways": [
+                398987317
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:3 500",
+            "scaleDenominator": 3500,
+            "groundSpanM": 1600,
+            "metresPerMm": 3.5,
+            "inkCoverage": 0.0628,
+            "features": 3620,
+            "thinnestStrokePt": 0.41,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 21,
+          "png": {
+            "file": "docs/samples/venice-close.png",
+            "bytes": 822382,
+            "ms": 412,
+            "sha256": "5071d4b89c1a3790cc42dc87c2141aa24a22f5ae410a4344c2b05af53a627847"
+          },
+          "svg": {
+            "file": "docs/samples/venice-close.svg",
+            "bytes": 317494,
+            "sha256": "9eaaf95fce09a63c4593c1d8aecae3f544e45d8e35c5b71a59be4a7dff90acf5",
+            "committed": true
+          }
+        },
+        {
+          "label": "wide",
+          "groundSpanM": 4500,
+          "detail": "medium",
+          "overpassQuery": "overture:2026-11-18.0 bbox=45.4086179,12.3040567,45.4657508,12.3651229 detail=medium",
+          "fetchedBBox": {
+            "south": 45.4086179,
+            "west": 12.3040567,
+            "north": 45.4657508,
+            "east": 12.3651229
+          },
+          "fetchedAt": "2026-12-15T01:50:08.921Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 4019,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 4118,
+            "areas": 721,
+            "coastlines": 0,
+            "residential": 3689,
+            "river": 281,
+            "rail": 138,
+            "trunk": 3,
+            "primary": 7,
+            "area:park": 471,
+            "area:water": 217,
+            "area:wood": 32,
+            "area:beach": 1
+          },
+          "extent": {
+            "rendered": {
+              "south": 45.41023490604803,
+              "west": 12.305784953225595,
+              "north": 45.46413382315679,
+              "east": 12.363394646774404
+            },
+            "independent": {
+              "south": 45.41023490604807,
+              "west": 12.305784953225597,
+              "north": 45.46413382315682,
+              "east": 12.363394646774404
+            },
+            "maxCornerErrorDeg": 3.552713678800501e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Strada Nova",
+              "found": true,
+              "asInData": "Strada Nova",
+              "ways": [
+                1362613017
+              ]
+            },
+            {
+              "name": "Canal Grande",
+              "found": true,
+              "asInData": "Canal Grande",
+              "ways": [
+                174465804,
+                398987317
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:9 800",
+            "scaleDenominator": 9843,
+            "groundSpanM": 4500,
+            "metresPerMm": 9.84,
+            "inkCoverage": 0.0463,
+            "features": 4807,
+            "thinnestStrokePt": 0.568,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 34,
+          "png": {
+            "file": "docs/samples/venice-wide.png",
+            "bytes": 696416,
+            "ms": 419,
+            "sha256": "826dafd974299c1c5fcf8f34921943ae35afced167778bb4ebc75c7c72e03a61"
+          },
+          "svg": {
+            "file": "docs/samples/venice-wide.svg",
+            "bytes": 508437,
+            "sha256": "a5efd917ec81630c9580c4d3319ea42c5fe68584c38348cdde866b954d05c4c3",
+            "committed": true
+          }
+        }
+      ]
     },
     {
       "slug": "boston",
@@ -156,12 +1524,604 @@
         "osmId": 4033671,
         "displayName": "Downtown, Boston, Suffolk County, Massachusetts, United States"
       },
-      "renders": [],
-      "error": "OpenStreetMap could not be reached: fetch failed"
+      "renders": [
+        {
+          "label": "close",
+          "groundSpanM": 1500,
+          "detail": "high",
+          "overpassQuery": "overture:2026-11-18.0 bbox=42.348696,-71.0652807,42.3629792,-71.0459523 detail=high",
+          "fetchedBBox": {
+            "south": 42.348696,
+            "west": -71.0652807,
+            "north": 42.3629792,
+            "east": -71.0459523
+          },
+          "fetchedAt": "2026-12-15T01:50:15.271Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 4783,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 1780,
+            "areas": 246,
+            "coastlines": 0,
+            "secondary": 155,
+            "residential": 233,
+            "service": 207,
+            "motorway": 46,
+            "primary": 203,
+            "tertiary": 15,
+            "path": 901,
+            "rail": 19,
+            "river": 1,
+            "area:water": 4,
+            "area:park": 231,
+            "area:wood": 11
+          },
+          "extent": {
+            "rendered": {
+              "south": 42.34910027422337,
+              "west": -71.06473367710949,
+              "north": 42.362575003479925,
+              "east": -71.04649932289051
+            },
+            "independent": {
+              "south": 42.34910027422336,
+              "west": -71.06473367710949,
+              "north": 42.362575003479904,
+              "east": -71.04649932289051
+            },
+            "maxCornerErrorDeg": 2.1316282072803006e-14,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Washington Street",
+              "found": true,
+              "asInData": "Washington Street",
+              "ways": [
+                8640674,
+                8644586,
+                63104564,
+                63104564,
+                201667420
+              ]
+            },
+            {
+              "name": "Tremont Street",
+              "found": true,
+              "asInData": "Tremont Street",
+              "ways": [
+                8650197,
+                8650197,
+                8651512,
+                8651512,
+                63104590
+              ]
+            },
+            {
+              "name": "Congress Street",
+              "found": true,
+              "asInData": "Congress Street",
+              "ways": [
+                8638352,
+                8645381,
+                8648635,
+                8650619,
+                51811528
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:4 000",
+            "scaleDenominator": 4021,
+            "groundSpanM": 1500,
+            "metresPerMm": 4.02,
+            "inkCoverage": 0.0838,
+            "features": 1819,
+            "thinnestStrokePt": 0.432,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 19,
+          "png": {
+            "file": "docs/samples/boston-close.png",
+            "bytes": 539494,
+            "ms": 342,
+            "sha256": "a22a6957e52233a5805cff78b10858a3f93064eeaed04b45ea90afb71f0d3700"
+          },
+          "svg": {
+            "file": "docs/samples/boston-close.svg",
+            "bytes": 209162,
+            "sha256": "7fdf7fa1163ef4b9dea6922007ecd17f6c83003f71fc73e437e11039160dd57d",
+            "committed": true
+          }
+        },
+        {
+          "label": "wide",
+          "groundSpanM": 4000,
+          "detail": "high",
+          "overpassQuery": "overture:2026-11-18.0 bbox=42.3367911,-71.0813877,42.3748797,-71.0298453 detail=high",
+          "fetchedBBox": {
+            "south": 42.3367911,
+            "west": -71.0813877,
+            "north": 42.3748797,
+            "east": -71.0298453
+          },
+          "fetchedAt": "2026-12-15T01:50:26.267Z",
+          "osmBase": "Overture Maps 2026-11-18.0",
+          "overpass": {
+            "bytes": 0,
+            "ms": 10629,
+            "replayed": false
+          },
+          "counts": {
+            "lines": 8738,
+            "areas": 1056,
+            "coastlines": 0,
+            "tertiary": 116,
+            "secondary": 647,
+            "path": 3756,
+            "trunk": 60,
+            "service": 1608,
+            "primary": 680,
+            "residential": 1392,
+            "motorway": 219,
+            "rail": 237,
+            "river": 23,
+            "area:water": 25,
+            "area:park": 994,
+            "area:beach": 18,
+            "area:wood": 19
+          },
+          "extent": {
+            "rendered": {
+              "south": 42.33786912620131,
+              "west": -71.07992897229197,
+              "north": 42.373801737466714,
+              "east": -71.03130402770803
+            },
+            "independent": {
+              "south": 42.337869126201305,
+              "west": -71.07992897229197,
+              "north": 42.37380173746671,
+              "east": -71.03130402770803
+            },
+            "maxCornerErrorDeg": 7.105427357601002e-15,
+            "ok": true
+          },
+          "knownStreets": [
+            {
+              "name": "Washington Street",
+              "found": true,
+              "asInData": "Washington Street",
+              "ways": [
+                8640674,
+                8644586,
+                8645214,
+                8651298,
+                8651298
+              ]
+            },
+            {
+              "name": "Tremont Street",
+              "found": true,
+              "asInData": "Tremont Street",
+              "ways": [
+                8636133,
+                8636133,
+                8636133,
+                8648550,
+                8650197
+              ]
+            },
+            {
+              "name": "Congress Street",
+              "found": true,
+              "asInData": "Congress Street",
+              "ways": [
+                8638352,
+                8645381,
+                8648635,
+                8650619,
+                8650834
+              ]
+            }
+          ],
+          "coast": {
+            "sea": false,
+            "broken": 0
+          },
+          "probes": [],
+          "quality": {
+            "level": "good",
+            "sharp": true,
+            "ppi": 66.67,
+            "scale": "1:10 700",
+            "scaleDenominator": 10722,
+            "groundSpanM": 4000,
+            "metresPerMm": 10.72,
+            "inkCoverage": 0.1492,
+            "features": 8986,
+            "thinnestStrokePt": 0.342,
+            "warnings": []
+          },
+          "area": {
+            "widthPx": 1200,
+            "heightPx": 1600,
+            "widthIn": 18,
+            "heightIn": 24
+          },
+          "composeMs": 60,
+          "png": {
+            "file": "docs/samples/boston-wide.png",
+            "bytes": 820833,
+            "ms": 512,
+            "sha256": "2d54624c122652d6847a235a475f92efea03e637c02b36737d98814039eff611"
+          },
+          "svg": {
+            "file": "docs/samples/boston-wide.svg",
+            "bytes": 863916,
+            "sha256": "95ddc59c6cf1922111b2cda99ddabcd4bfa2cc797fcc058ab723b13044665ba4",
+            "committed": true
+          }
+        }
+      ]
     }
   ],
-  "journeys": [],
-  "fullResolution": null,
+  "journeys": [
+    {
+      "slug": "central-park-loop",
+      "title": "Central Park Loop",
+      "gpx": "docs/evidence/gpx/central-park-loop.gpx",
+      "source": "osm ways via Overture 2026-11-18.0",
+      "overpassQuery": "overture:2026-11-18.0 bbox=40.7627813,-73.9919134,40.8039686,-73.941365 detail=medium",
+      "wayIds": [
+        1228502676,
+        1384217300,
+        1080868603,
+        330748478,
+        1081021553,
+        959011550,
+        318474853,
+        648888153,
+        1081028178,
+        1080868596,
+        426502688,
+        435346673,
+        1081021582,
+        377576114,
+        1081021552,
+        104336139,
+        330748479,
+        46792669,
+        583505064,
+        330748465,
+        1081028162,
+        583505066,
+        1081021566,
+        1080868592,
+        133803814,
+        959011556,
+        1081021543,
+        318476063,
+        576438593,
+        22946967,
+        1308867213,
+        1081021548,
+        5670221
+      ],
+      "trace": "236 dead-end nodes pruned; 0 junction nodes in the 2-core; walk closed after 945 nodes",
+      "stats": {
+        "distanceM": 9772.528533153756,
+        "gainM": null,
+        "lossM": null,
+        "minEleM": null,
+        "maxEleM": null,
+        "durationS": null,
+        "startTime": null,
+        "endTime": null,
+        "pointCount": 945,
+        "start": {
+          "lat": 40.7671858,
+          "lon": -73.977041
+        },
+        "end": {
+          "lat": 40.7671858,
+          "lon": -73.977041
+        }
+      },
+      "fetchedAt": "2026-12-15T01:50:33.664Z",
+      "counts": {
+        "lines": 2072,
+        "areas": 1292
+      },
+      "quality": {
+        "level": "good",
+        "sharp": true,
+        "ppi": 66.67,
+        "scale": "1:10 000",
+        "scaleDenominator": 10036,
+        "groundSpanM": 4020,
+        "metresPerMm": 10.04,
+        "inkCoverage": 0.0666,
+        "features": 1939,
+        "thinnestStrokePt": 0.534,
+        "warnings": []
+      },
+      "png": {
+        "file": "docs/samples/journey-central-park-loop.png",
+        "bytes": 501552,
+        "ms": 370,
+        "sha256": "6733a14f6f314f6c907c7d7edec32a37271ada1e593255e57be9cb54f83c18f4"
+      },
+      "svg": {
+        "file": "docs/samples/journey-central-park-loop.svg",
+        "bytes": 236365,
+        "sha256": "7839e949229acfa3d0cb8fa705d6c148f4d443e5cf210e31cd98dce970eb7fe1",
+        "committed": true
+      }
+    },
+    {
+      "slug": "dipsea-trail",
+      "title": "Dipsea Trail",
+      "gpx": "docs/evidence/gpx/dipsea-trail.gpx",
+      "source": "osm ways named \"Dipsea Trail\" via Overture 2026-11-18.0, 5 gaps joined on mapped ways",
+      "relationTags": {
+        "name": "Dipsea Trail"
+      },
+      "overpassQuery": "overture:2026-11-18.0 bbox=37.8531233,-122.6478323,37.9371888,-122.5488377 detail=medium",
+      "memberWays": 1,
+      "keptPoints": 807,
+      "memberPoints": 807,
+      "stats": {
+        "distanceM": 10079.936059809417,
+        "gainM": null,
+        "lossM": null,
+        "minEleM": null,
+        "maxEleM": null,
+        "durationS": null,
+        "startTime": null,
+        "endTime": null,
+        "pointCount": 807,
+        "start": {
+          "lat": 37.9006547,
+          "lon": -122.559422
+        },
+        "end": {
+          "lat": 37.8978409,
+          "lon": -122.637248
+        }
+      },
+      "fetchedAt": "2026-12-15T01:50:40.120Z",
+      "counts": {
+        "lines": 898,
+        "areas": 59
+      },
+      "quality": {
+        "level": "good",
+        "sharp": true,
+        "ppi": 66.67,
+        "scale": "1:20 500",
+        "scaleDenominator": 20484,
+        "groundSpanM": 8204,
+        "metresPerMm": 20.48,
+        "inkCoverage": 0.0174,
+        "features": 844,
+        "thinnestStrokePt": 0.431,
+        "warnings": []
+      },
+      "png": {
+        "file": "docs/samples/journey-dipsea-trail.png",
+        "bytes": 386130,
+        "ms": 464,
+        "sha256": "146506bed8875e92299e623fde57fb7f3a441df1cba4c1d390ae5fceadde46ef"
+      },
+      "svg": {
+        "file": "docs/samples/journey-dipsea-trail.svg",
+        "bytes": 589523,
+        "sha256": "94506cb30367317a5534669cf0622f5ca2078f17d9e745112fa82e332217dfcc",
+        "committed": true
+      }
+    }
+  ],
+  "prints": [
+    {
+      "role": "city",
+      "title": "San Francisco, California",
+      "product": "fineart-16x24",
+      "sku": "GLOBAL-FAP-16X24",
+      "orientation": "portrait",
+      "file": "docs/samples/print/san-francisco-wide-fineart-16x24-portrait.png",
+      "widthPx": 4800,
+      "heightPx": 7200,
+      "printArea": {
+        "widthPx": 4800,
+        "heightPx": 7200,
+        "widthIn": 16,
+        "heightIn": 24
+      },
+      "ppi": 300,
+      "bytes": 4843778,
+      "sha256": "fd93fbc1bdc1385012006b585d3c9f131ff2cf491d3f2a2c5c55e5aaa1bb1264",
+      "composeMs": 178,
+      "rasterAndEncodeMs": 5915,
+      "peakRssMB": 1123,
+      "extent": {
+        "south": 37.71617984614263,
+        "west": -122.48140555165263,
+        "north": 37.85962314392127,
+        "east": -122.33363464834736
+      },
+      "extentOk": true,
+      "data": "overture:2026-11-18.0 bbox=37.7118765,-122.4858387,37.8639264,-122.3292015 detail=medium",
+      "lines": 15563,
+      "areas": 4908,
+      "quality": {
+        "level": "good",
+        "sharp": true,
+        "ppi": 300,
+        "scale": "1:36 500",
+        "scaleDenominator": 36516,
+        "groundSpanM": 13000,
+        "metresPerMm": 36.52,
+        "inkCoverage": 0.0589,
+        "features": 18761,
+        "thinnestStrokePt": 0.356,
+        "warnings": []
+      }
+    },
+    {
+      "role": "neighbourhood",
+      "title": "Le Marais, Paris",
+      "product": "poster-18x24",
+      "sku": "GLOBAL-BLP-18X24",
+      "orientation": "portrait",
+      "file": "docs/samples/print/le-marais-close-poster-18x24-portrait.png",
+      "widthPx": 5400,
+      "heightPx": 7200,
+      "printArea": {
+        "widthPx": 5400,
+        "heightPx": 7200,
+        "widthIn": 18,
+        "heightIn": 24
+      },
+      "ppi": 300,
+      "bytes": 6907371,
+      "sha256": "caa0c4f903ffaf576b536766afceaae7d20f4f5a6c53430924add4274f63a205",
+      "composeMs": 36,
+      "rasterAndEncodeMs": 5892,
+      "peakRssMB": 1133,
+      "extent": {
+        "south": 48.85168142185808,
+        "west": 2.348453073254249,
+        "north": 48.86908166587535,
+        "east": 2.3730309267457512
+      },
+      "extentOk": true,
+      "data": "overture:2026-11-18.0 bbox=48.8511594,2.3477157,48.8696037,2.3737683 detail=high",
+      "lines": 3643,
+      "areas": 324,
+      "quality": {
+        "level": "good",
+        "sharp": true,
+        "ppi": 300,
+        "scale": "1:4 500",
+        "scaleDenominator": 4494,
+        "groundSpanM": 1800,
+        "metresPerMm": 4.49,
+        "inkCoverage": 0.0664,
+        "features": 3551,
+        "thinnestStrokePt": 0.41,
+        "warnings": []
+      }
+    },
+    {
+      "role": "running route",
+      "title": "Central Park Loop",
+      "product": "fineart-12x16",
+      "sku": "GLOBAL-FAP-12X16",
+      "orientation": "portrait",
+      "file": "docs/samples/print/central-park-loop-fineart-12x16-portrait.png",
+      "widthPx": 3600,
+      "heightPx": 4800,
+      "printArea": {
+        "widthPx": 3600,
+        "heightPx": 4800,
+        "widthIn": 12,
+        "heightIn": 16
+      },
+      "ppi": 300,
+      "bytes": 2738942,
+      "sha256": "5f8b543474ce5a3b8e0147881cff00606617746954993b4c4c20f15c03882c9c",
+      "composeMs": 20,
+      "rasterAndEncodeMs": 2572,
+      "peakRssMB": 1144,
+      "extent": {
+        "south": 40.76394693179117,
+        "west": -73.99048282515491,
+        "north": 40.80280293173295,
+        "east": -73.9427955748451
+      },
+      "extentOk": true,
+      "data": "overture:2026-11-18.0 bbox=40.7627813,-73.9919134,40.8039686,-73.941365 detail=medium",
+      "lines": 2072,
+      "areas": 1292,
+      "quality": {
+        "level": "good",
+        "sharp": true,
+        "ppi": 300,
+        "scale": "1:15 100",
+        "scaleDenominator": 15054,
+        "groundSpanM": 4020,
+        "metresPerMm": 15.05,
+        "inkCoverage": 0.0666,
+        "features": 1939,
+        "thinnestStrokePt": 0.356,
+        "warnings": []
+      }
+    },
+    {
+      "role": "hiking route",
+      "title": "Dipsea Trail",
+      "product": "canvas-16x20",
+      "sku": "GLOBAL-CAN-16X20",
+      "orientation": "landscape",
+      "file": "docs/samples/print/dipsea-trail-canvas-16x20-landscape.png",
+      "widthPx": 6054,
+      "heightPx": 4854,
+      "printArea": {
+        "widthPx": 6054,
+        "heightPx": 4854,
+        "widthIn": 20,
+        "heightIn": 16
+      },
+      "ppi": 302.7,
+      "bytes": 1992679,
+      "sha256": "b74b8da7e9a57edcf75e69a4c20e38646643eed1252f59b48746e88f831c13b8",
+      "composeMs": 45,
+      "rasterAndEncodeMs": 3901,
+      "peakRssMB": 1121,
+      "extent": {
+        "south": 37.8521716817451,
+        "west": -122.64503060000001,
+        "north": 37.93813672981414,
+        "east": -122.55163939999998
+      },
+      "extentOk": true,
+      "data": "overture:2026-11-18.0 bbox=37.8495927,-122.6478323,37.9407157,-122.5488377 detail=medium",
+      "lines": 966,
+      "areas": 62,
+      "quality": {
+        "level": "good",
+        "sharp": true,
+        "ppi": 302.7,
+        "scale": "1:26 900",
+        "scaleDenominator": 26880,
+        "groundSpanM": 8204,
+        "metresPerMm": 26.88,
+        "inkCoverage": 0.0197,
+        "features": 886,
+        "thinnestStrokePt": 0.383,
+        "warnings": []
+      }
+    }
+  ],
   "requests": [
     {
       "url": "https://nominatim.openstreetmap.org/search?q=Manhattan%2C+New+York&format=jsonv2&addressdetails=1&limit=5&accept-language=en",
@@ -258,25 +2218,7 @@
       "ms": 411,
       "bytes": 626,
       "cached": true
-    },
-    {
-      "url": "https://nominatim.openstreetmap.org/search?q=Le+Marais%2C+Paris&format=jsonv2&addressdetails=1&limit=5&accept-language=en",
-      "status": 200,
-      "fetchedAt": "2026-12-15T00:21:40.879Z",
-      "ms": 1327,
-      "bytes": 1399,
-      "cached": true
     }
   ],
-  "failures": [
-    "manhattan: OpenStreetMap could not be reached: fetch failed",
-    "le-marais: OpenStreetMap could not be reached: fetch failed",
-    "san-francisco: OpenStreetMap could not be reached: fetch failed",
-    "pienza: OpenStreetMap could not be reached: fetch failed",
-    "venice: OpenStreetMap could not be reached: fetch failed",
-    "boston: OpenStreetMap could not be reached: fetch failed",
-    "running loop: OpenStreetMap could not be reached: fetch failed",
-    "hiking route: OpenStreetMap could not be reached: fetch failed",
-    "full render: OpenStreetMap could not be reached: fetch failed"
-  ]
+  "failures": []
 }

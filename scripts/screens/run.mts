@@ -58,7 +58,8 @@ const files = [{ path: "/cache/picked.gpx", text: readFileSync(resolve(ROOT, GPX
 
 // ---------------------------------------------------------------- OSM replay and the real server
 const osm = await startReplay();
-Object.assign(process.env, { ROUTEPRINT_NOMINATIM_URL: osm.url, ROUTEPRINT_OVERPASS_URL: `${osm.url}/interpreter` });
+// Place search replays recorded real Nominatim answers; map geometry is read live from Overture, as in production.
+Object.assign(process.env, { ROUTEPRINT_NOMINATIM_URL: osm.url, ROUTEPRINT_MAPDATA: "overture" });
 // Ordering in TEST MODE: the shared order service against the Prodigi simulator (with the print areas and US costs
 // Prodigi's real sandbox gave, docs/evidence/prodigi-sandbox.json) and Stripe/storage stand-ins. Nothing is charged
 // or printed; the screenshots say so (the app shows its test-mode banner).

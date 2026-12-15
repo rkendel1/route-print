@@ -84,13 +84,14 @@ const b = (x: BBox) => `${r7(x.south)},${r7(x.west)},${r7(x.north)},${r7(x.east)
 
 /**
  * The Overpass QL for an area. Deterministic: the same bbox and detail give the same text (it is the cache key).
- * Underground railways (tunnel=yes, subway) are left out: a print shows what is on the surface.
+ * Underground railways (tunnel=yes, subway) are left out: a print shows what is on the surface. So are sidewalks and
+ * crossings (footway=sidewalk|crossing): drawn beside every street they double it.
  */
 export function overpassQuery(bbox: BBox, detail: Detail): string {
   const q = b(bbox);
   const hw = HIGHWAYS[detail].join("|");
   const parts = [
-    `way["highway"~"^(${hw})$"](${q});`,
+    `way["highway"~"^(${hw})$"]${detail === "high" ? `["footway"!~"^(sidewalk|crossing)$"]` : ""}(${q});`,
     `way["railway"~"^(rail|light_rail|tram|narrow_gauge)$"]["tunnel"!="yes"](${q});`,
     `way["waterway"~"^(river|canal${detail === "low" ? "" : "|stream"})$"]["tunnel"!~"^(yes|culvert)$"](${q});`,
     `way["natural"="water"](${q});`,

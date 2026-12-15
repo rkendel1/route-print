@@ -7,7 +7,9 @@ import { createHash } from "node:crypto";
 import { fail, s } from "@feltdb/feltkit";
 import { app, geocache, osmcache, osmchunks } from "./app.js";
 import { api } from "./_generated/api.js";
-import { CHUNK, GEOCODE_TTL, osmEndpoints, OVERPASS_TTL } from "./_env.js";
+import { CHUNK, GEOCODE_TTL, mapDataSource, osmEndpoints, OVERPASS_TTL } from "./_env.js";
+import { overtureArea, overtureQuery } from "../shared/mapdata/overture.js";
+import { overtureIndex } from "./mapdata.js";
 import { OsmClient, OsmError, reverseKey, searchKey } from "../shared/osm/client.js";
 import { geoFromOverpass, MAX_SPAN_M, overpassQuery, packGeo, type PackedGeo } from "../shared/geo/osm.js";
 import { roundBox, type BBox } from "../shared/geo/bbox.js";
@@ -139,18 +141,27 @@ export async function loadArea(ctx: ActionCtx, bboxIn: BBox, detail: "low" | "me
   if (!(bbox.north > bbox.south && bbox.east > bbox.west)) fail("INVALID_ARGUMENT", "The area is empty.");
   const size = groundSize(bbox);
   if (size > MAX_SPAN_M[detail] * 1.6) fail("FAILED_PRECONDITION", `This area is too large for ${detail} detail (${Math.round(size / 1000)} km across). Zoom in or choose less detail.`, { reason: "area_too_large", maxSpanM: MAX_SPAN_M[detail] });
-  const query = overpassQuery(bbox, detail);
+  const source = mapDataSource();
+  const index = source === "overture" ? await overtureIndex() : null;
+  const query = index ? overtureQuery(index.release, bbox, detail) : overpassQuery(bbox, detail);
   const key = areaKey(query);
   const hit = await ctx.runQuery(api.geo.cachedArea, { key });
-  if (hit && Date.now() - hit.fetchedAt < OVERPASS_TTL) return { geo: JSON.parse(hit.packed) as PackedGeo, cached: true };
-  let json;
+  // An Overture release never changes, so its data never goes stale; Overpass data does.
+  if (hit && (index || Date.now() - hit.fetchedAt < OVERPASS_TTL)) return { geo: JSON.parse(hit.packed) as PackedGeo, cached: true };
+  let geo;
   try {
-    json = await client(ctx).overpass(query);
+    geo = index
+      ? await overtureArea(index, bbox, detail, (url, init) => ctx.fetch(url, init as never) as Promise<Response>)
+      : geoFromOverpass(await client(ctx).overpass(query), { bbox, detail, fetchedAt: new Date().toISOString(), query });
   } catch (e) {
+    if (index && !(e instanceof OsmError)) {
+      console.error(`[geo] map data could not be read: ${e instanceof Error ? e.message : "unknown error"}`);
+      fail("UNAVAILABLE", "Map data could not be reached. Please try again.", { reason: "unreachable" });
+    }
     osmFail(e);
   }
   const fetchedAt = Date.now();
-  const packed = packGeo(geoFromOverpass(json, { bbox, detail, fetchedAt: new Date(fetchedAt).toISOString(), query }));
+  const packed = packGeo(geo);
   const text = JSON.stringify(packed);
   const chunks = Math.ceil(text.length / CHUNK);
   for (let i = 0; i < chunks; i++) await ctx.runMutation(api.geo.putChunk, { key, index: i, data: text.slice(i * CHUNK, (i + 1) * CHUNK) });

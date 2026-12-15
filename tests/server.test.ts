@@ -10,6 +10,7 @@ test("geocoding, map data, saved artwork and print renders, against a stand-in O
   const osm = await startStandIn();
   process.env.ROUTEPRINT_NOMINATIM_URL = osm.url;
   process.env.ROUTEPRINT_OVERPASS_URL = `${osm.url}/interpreter`;
+  process.env.ROUTEPRINT_MAPDATA = "overpass";
   const t = await createTestApp();
   try {
     // Search: anonymous callers may search; the answer is normalised and cached.
