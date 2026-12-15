@@ -14,7 +14,7 @@ import { roundBox, type BBox } from "../shared/geo/bbox.js";
 import { haversine } from "../shared/geo/mercator.js";
 import type { PlaceRef } from "../shared/geo/composition.js";
 
-type ActionCtx = Parameters<Parameters<typeof app.action>[0]["handler"]>[0];
+export type ActionCtx = Parameters<Parameters<typeof app.action>[0]["handler"]>[0];
 
 const client = (ctx: ActionCtx) => new OsmClient((url, init) => ctx.fetch(url, init as never), osmEndpoints());
 

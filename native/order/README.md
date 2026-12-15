@@ -26,7 +26,7 @@ Both are already wired: the Preview screen's **Order a print** button saves the 
   for. Returns `{ fileId, url, sha256, bytes, widthPx, heightPx, widthIn, heightIn, quality }`. Same composition and
   area → same bytes (tested in `tests/server.test.ts`).
 
-Server side, `render:print` (feltkit/render.ts) is a member action: `{ compositionId, format: "png" | "svg", sizeId?,
+Server side, the one function to call is `renderComposition(ctx | null, composition, { widthPx, heightPx, widthIn?, heightIn?, format?, sizeId?, orientation?, geo?, out? })` in `feltkit/render/composition.ts` (saved composition JSON → PNG/SVG bytes at exact pixels; pass the artwork's saved `geo` for byte-stable output with no network). `render:print` (feltkit/render.ts) wraps it as a member action: `{ compositionId, format: "png" | "svg", sizeId?,
 orientation?, ppi?, area? }`. A commerce **server** module can call the same engine directly:
 `renderArea(composition, geo, area)` from `shared/geo/render.ts` and `renderPng(scene, { out })` from
 `feltkit/render/png.ts` (streams; memory bounded by the strip).

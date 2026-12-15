@@ -2,20 +2,15 @@
 /**
  * Print files: a saved composition rendered at full print resolution with the shared engine, the PNG made by the
  * strip rasteriser (feltkit/render/), stored in the files service. This is the function the commerce layer calls to
- * get a print file for an order (native/order/README.md): `render:print` with the product's size and ppi.
+ * get a print file for an order (native/order/README.md): `render:print` with the product's size and ppi. Server-side
+ * code renders directly with renderComposition (feltkit/render/composition.ts).
  */
-import { createHash } from "node:crypto";
-import { PassThrough } from "node:stream";
 import { fail, s } from "@feltdb/feltkit";
 import { app, compositions, renders } from "./app.js";
 import { api } from "./_generated/api.js";
-import { loadArea } from "./geo.js";
-import { renderPng } from "./render/png.js";
-import { expand } from "../shared/geo/bbox.js";
-import { compositionExtent, invalidComposition, type Composition } from "../shared/geo/composition.js";
-import { unpackGeo } from "../shared/geo/osm.js";
+import { renderComposition } from "./render/composition.js";
+import { invalidComposition, type Composition } from "../shared/geo/composition.js";
 import { pageInches, printSize, PRINT_SIZES, type PrintArea } from "../shared/geo/print.js";
-import { renderArea } from "../shared/geo/render.js";
 
 export const record = app.query({
   access: "render.write",
@@ -57,38 +52,25 @@ export const print = app.action({
   handler: async (ctx, a) => {
     const doc = await ctx.runQuery(api.render.record, { id: a.compositionId });
     if (!doc) return fail("NOT_FOUND", "There is no such artwork.");
-    const c = { ...(JSON.parse(doc) as Composition) };
+    const c = JSON.parse(doc) as Composition;
     const bad = invalidComposition(c);
     if (bad) return fail("FAILED_PRECONDITION", `The saved composition is not valid: ${bad}.`);
-    if (a.sizeId) c.sizeId = a.sizeId;
-    if (a.orientation) c.orientation = a.orientation;
-    const page = pageInches(printSize(c.sizeId), c.orientation);
+    const page = pageInches(printSize(a.sizeId ?? c.sizeId), a.orientation ?? c.orientation);
     const ppi = a.ppi ?? 300;
     const area: PrintArea = a.area ?? { widthPx: Math.round(page.widthIn * ppi), heightPx: Math.round(page.heightIn * ppi), widthIn: page.widthIn, heightIn: page.heightIn };
-    const { bbox } = compositionExtent(c);
-    const { geo } = await loadArea(ctx, expand(bbox, 0.02), c.detail);
-    let result;
+    let r;
     try {
-      result = renderArea(c, unpackGeo(geo), area);
+      r = await renderComposition(ctx, c, { ...area, format: a.format, ...(a.sizeId ? { sizeId: a.sizeId } : {}), ...(a.orientation ? { orientation: a.orientation } : {}) });
     } catch (e) {
-      return fail("INVALID_ARGUMENT", e instanceof Error ? e.message : String(e));
+      if (e instanceof RangeError) return fail("INVALID_ARGUMENT", e.message);
+      throw e;
     }
-    const { scene, svg, quality } = result;
-    let bytes: Buffer;
-    if (a.format === "svg") bytes = Buffer.from(svg, "utf8");
-    else {
-      const sink = new PassThrough();
-      const parts: Buffer[] = [];
-      sink.on("data", (d: Buffer) => parts.push(d));
-      await renderPng(scene, { ppi: area.widthPx / area.widthIn, out: sink });
-      sink.end();
-      bytes = Buffer.concat(parts);
-    }
-    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    const { bytes, quality } = r;
+    const sha256 = r.sha256!;
     const name = `${(c.text.title || "routeprint").replace(/[^A-Za-z0-9]+/g, "-").slice(0, 60)}-${area.widthPx}x${area.heightPx}.${a.format}`;
     const file = await ctx.services.files.upload({ name, contentType: a.format === "png" ? "image/png" : "image/svg+xml", content: bytes, metadata: { compositionId: a.compositionId, widthPx: area.widthPx, heightPx: area.heightPx } });
     await ctx.runMutation(api.render.remember, { compositionId: a.compositionId, fileId: file.id, format: a.format, widthPx: area.widthPx, heightPx: area.heightPx, widthIn: area.widthIn, heightIn: area.heightIn, bytes: bytes.length, sha256, quality: JSON.stringify(quality) });
     const link = await ctx.services.files.link(file.id, { expiresInSeconds: 3600, disposition: "attachment" });
-    return { fileId: file.id, url: link.url, expiresAt: link.expiresAt, bytes: bytes.length, sha256, widthPx: area.widthPx, heightPx: area.heightPx, widthIn: area.widthIn, heightIn: area.heightIn, quality, extent: scene.extent, osmFetchedAt: geo.fetchedAt };
+    return { fileId: file.id, url: link.url, expiresAt: link.expiresAt, bytes: bytes.length, sha256, widthPx: area.widthPx, heightPx: area.heightPx, widthIn: area.widthIn, heightIn: area.heightIn, quality, extent: r.extent, osmFetchedAt: r.osmFetchedAt };
   },
 });
