@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /**
  * Places and map data from OpenStreetMap, for the app. Every call to OpenStreetMap goes through here, so one cache and
  * one rate limit serve every phone (see shared/osm/client.ts for the usage policies followed).

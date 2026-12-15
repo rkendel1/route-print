@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /**
  * Print files: a saved composition rendered at full print resolution with the shared engine, the PNG made by the
  * strip rasteriser (feltkit/render/), stored in the files service. This is the function the commerce layer calls to

@@ -1,0 +1,282 @@
+{
+  "generatedAt": "2026-12-15T00:21:32.386Z",
+  "node": "v22.23.5",
+  "userAgent": "RoutePrint/0.1 (+https://github.com/rkendel1/route-print)",
+  "places": [
+    {
+      "slug": "manhattan",
+      "query": "Manhattan, New York",
+      "kind": "dense city",
+      "style": "minimal",
+      "place": {
+        "osmType": "relation",
+        "osmId": 8398124,
+        "displayName": "Manhattan, New York County, New York, United States",
+        "lat": 40.7579554,
+        "lon": -73.9855319,
+        "bbox": {
+          "south": 40.679654,
+          "north": 40.882012,
+          "west": -74.0472219,
+          "east": -73.906769
+        }
+      },
+      "reverse": {
+        "osmType": "relation",
+        "osmId": 7340060,
+        "displayName": "Manhattan Community Board 5, Manhattan, New York County, New York, United States"
+      },
+      "renders": [],
+      "error": "OpenStreetMap could not be reached: fetch failed"
+    },
+    {
+      "slug": "le-marais",
+      "query": "Le Marais, Paris",
+      "kind": "neighbourhood",
+      "style": "classic",
+      "place": {
+        "osmType": "relation",
+        "osmId": 15537328,
+        "displayName": "Le Marais, Paris, Ile-de-France, Metropolitan France, France",
+        "lat": 48.8603823,
+        "lon": 2.360742,
+        "bbox": {
+          "south": 48.8510716,
+          "north": 48.8673141,
+          "west": 2.3507047,
+          "east": 2.3690599
+        }
+      },
+      "reverse": {
+        "osmType": "relation",
+        "osmId": 2189886,
+        "displayName": "Quartier des Archives, 3rd Arrondissement, Paris, Ile-de-France, Metropolitan France, 75003, France"
+      },
+      "renders": [],
+      "error": "OpenStreetMap could not be reached: fetch failed"
+    },
+    {
+      "slug": "san-francisco",
+      "query": "San Francisco, California",
+      "kind": "coastal city",
+      "style": "coastal",
+      "place": {
+        "osmType": "relation",
+        "osmId": 111968,
+        "displayName": "San Francisco, California, United States",
+        "lat": 37.7879363,
+        "lon": -122.4075201,
+        "bbox": {
+          "south": 37.6403143,
+          "north": 37.9296678,
+          "west": -123.173825,
+          "east": -122.2814578
+        }
+      },
+      "reverse": {
+        "osmType": "node",
+        "osmId": 4609282250,
+        "displayName": "Tenderloin, San Francisco, California, 94102, United States"
+      },
+      "renders": [],
+      "error": "OpenStreetMap could not be reached: fetch failed"
+    },
+    {
+      "slug": "pienza",
+      "query": "Pienza, Siena, Italy",
+      "kind": "rural",
+      "style": "modern",
+      "place": {
+        "osmType": "relation",
+        "osmId": 42271,
+        "displayName": "Pienza, Unione dei Comuni Valdichiana Senese, Siena, Tuscany, Italy",
+        "lat": 43.0765485,
+        "lon": 11.6789076,
+        "bbox": {
+          "south": 42.9492978,
+          "north": 43.1375515,
+          "west": 11.5793698,
+          "east": 11.7882615
+        }
+      },
+      "reverse": {
+        "osmType": "node",
+        "osmId": 13068219096,
+        "displayName": "Podere San Giuseppe, Pienza, Unione dei Comuni Valdichiana Senese, Siena, Tuscany, 53026, Italy"
+      },
+      "renders": [],
+      "error": "OpenStreetMap could not be reached: fetch failed"
+    },
+    {
+      "slug": "venice",
+      "query": "Venezia, Veneto, Italy",
+      "kind": "complex network",
+      "style": "monochrome",
+      "place": {
+        "osmType": "relation",
+        "osmId": 44741,
+        "displayName": "Venice, Venezia, Veneto, 30121-30176, Italy",
+        "lat": 45.4371908,
+        "lon": 12.3345898,
+        "bbox": {
+          "south": 45.2312466,
+          "north": 45.5779981,
+          "west": 12.1668349,
+          "east": 12.5965709
+        }
+      },
+      "reverse": {
+        "osmType": "relation",
+        "osmId": 6628638,
+        "displayName": "Venezia-Murano-Burano, Burano, Venice, Venezia, Veneto, 30142, Italy"
+      },
+      "renders": [],
+      "error": "OpenStreetMap could not be reached: fetch failed"
+    },
+    {
+      "slug": "boston",
+      "query": "Downtown Boston, Massachusetts",
+      "kind": "complex network",
+      "style": "coordinates",
+      "place": {
+        "osmType": "relation",
+        "osmId": 4033671,
+        "displayName": "Downtown, Boston, Suffolk County, Massachusetts, United States",
+        "lat": 42.355838,
+        "lon": -71.0556165,
+        "bbox": {
+          "south": 42.3447355,
+          "north": 42.3639605,
+          "west": -71.0706814,
+          "east": -71.047099
+        }
+      },
+      "reverse": {
+        "osmType": "relation",
+        "osmId": 4033671,
+        "displayName": "Downtown, Boston, Suffolk County, Massachusetts, United States"
+      },
+      "renders": [],
+      "error": "OpenStreetMap could not be reached: fetch failed"
+    }
+  ],
+  "journeys": [],
+  "fullResolution": null,
+  "requests": [
+    {
+      "url": "https://nominatim.openstreetmap.org/search?q=Manhattan%2C+New+York&format=jsonv2&addressdetails=1&limit=5&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:21:33.095Z",
+      "ms": 708,
+      "bytes": 1823,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/reverse?lat=40.757955&lon=-73.985532&zoom=14&format=jsonv2&addressdetails=1&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:21:34.587Z",
+      "ms": 222,
+      "bytes": 725,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/search?q=Le+Marais%2C+Paris&format=jsonv2&addressdetails=1&limit=5&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:21:40.879Z",
+      "ms": 1327,
+      "bytes": 1399,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/reverse?lat=48.860382&lon=2.360742&zoom=14&format=jsonv2&addressdetails=1&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:21:42.345Z",
+      "ms": 361,
+      "bytes": 799,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/search?q=San+Francisco%2C+California&format=jsonv2&addressdetails=1&limit=5&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:21:48.653Z",
+      "ms": 1078,
+      "bytes": 579,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/reverse?lat=37.787936&lon=-122.407520&zoom=14&format=jsonv2&addressdetails=1&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:21:50.134Z",
+      "ms": 375,
+      "bytes": 630,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/search?q=Pienza%2C+Siena%2C+Italy&format=jsonv2&addressdetails=1&limit=5&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:21:55.545Z",
+      "ms": 433,
+      "bytes": 676,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/reverse?lat=43.076549&lon=11.678908&zoom=14&format=jsonv2&addressdetails=1&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:21:56.796Z",
+      "ms": 149,
+      "bytes": 789,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/search?q=Venezia%2C+Veneto%2C+Italy&format=jsonv2&addressdetails=1&limit=5&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:22:02.232Z",
+      "ms": 483,
+      "bytes": 1176,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/reverse?lat=45.437191&lon=12.334590&zoom=14&format=jsonv2&addressdetails=1&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:22:03.481Z",
+      "ms": 149,
+      "bytes": 707,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/search?q=Downtown+Boston%2C+Massachusetts&format=jsonv2&addressdetails=1&limit=5&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:22:09.005Z",
+      "ms": 564,
+      "bytes": 628,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/reverse?lat=42.355838&lon=-71.055616&zoom=14&format=jsonv2&addressdetails=1&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:22:10.517Z",
+      "ms": 411,
+      "bytes": 626,
+      "cached": false
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/search?q=Le+Marais%2C+Paris&format=jsonv2&addressdetails=1&limit=5&accept-language=en",
+      "status": 200,
+      "fetchedAt": "2026-12-15T00:21:40.879Z",
+      "ms": 1327,
+      "bytes": 1399,
+      "cached": true
+    }
+  ],
+  "failures": [
+    "manhattan: OpenStreetMap could not be reached: fetch failed",
+    "le-marais: OpenStreetMap could not be reached: fetch failed",
+    "san-francisco: OpenStreetMap could not be reached: fetch failed",
+    "pienza: OpenStreetMap could not be reached: fetch failed",
+    "venice: OpenStreetMap could not be reached: fetch failed",
+    "boston: OpenStreetMap could not be reached: fetch failed",
+    "running loop: OpenStreetMap could not be reached: fetch failed",
+    "hiking route: OpenStreetMap could not be reached: fetch failed",
+    "full render: OpenStreetMap could not be reached: fetch failed"
+  ]
+}

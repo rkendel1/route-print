@@ -1,3 +1,4 @@
+/// <reference types="node" />
 /**
  * Scene → PNG, streamed: the rasteriser hands over strips, each row is filtered (the libpng "minimum sum of absolute
  * differences" heuristic over None/Sub/Up/Paeth) and deflated as it comes, and IDAT chunks are cut at fixed sizes. Only
@@ -6,6 +7,7 @@
  *
  * The PNG carries a pHYs chunk with the print's pixels per metre, so image software shows the physical size.
  */
+import { Buffer } from "node:buffer";
 import { createDeflate, crc32 } from "node:zlib";
 import type { Writable } from "node:stream";
 import type { Scene } from "../../shared/geo/scene.js";
@@ -133,7 +135,7 @@ export async function renderPng(scene: Scene, opts: { ppi?: number; out?: Writab
       prev = prevCopy;
     }
     // Wait for zlib to take the strip before drawing the next one: at most one strip is queued.
-    await new Promise<void>((resolve, reject) => deflate.write(block, (e) => (e ? reject(e) : resolve())));
+    await new Promise<void>((resolve, reject) => deflate.write(block, (e?: Error | null) => (e ? reject(e) : resolve())));
     await flushReady();
   }
   deflate.end();
