@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-15T01:10:04.109Z",
+  "ok": true,
+  "failure": null,
+  "place": "Le Marais, Paris",
+  "gpx": "docs/evidence/gpx/central-park-loop.gpx",
+  "steps": [
+    {
+      "file": "01-create.png",
+      "caption": "Create: Places or Journeys"
+    },
+    {
+      "file": "02-place-results.png",
+      "caption": "Place search (Nominatim): “Le Marais, Paris”, with OSM ids"
+    },
+    {
+      "file": "03-adjust.png",
+      "caption": "Choose the area: the engine's own vector map of OSM data (pan, pinch, +/−, nudge)"
+    },
+    {
+      "file": "04-style.png",
+      "caption": "Style, size and orientation, with the live poster preview"
+    },
+    {
+      "file": "05-style-classic.png",
+      "caption": "Classic style; print sizes from the catalogue"
+    },
+    {
+      "file": "06-text.png",
+      "caption": "Words on the print: title, subtitle, coordinates, date, dedication"
+    },
+    {
+      "file": "07-preview.png",
+      "caption": "Preview: the print as rendered by the shared engine, with OSM attribution on it"
+    },
+    {
+      "file": "08-preview-quality.png",
+      "caption": "Print quality check for the chosen size, source data and actions"
+    },
+    {
+      "file": "09-order.png",
+      "caption": "Order a print (test mode): product, live price from the shared order service, RoutePrint's quality check"
+    },
+    {
+      "file": "10-order-price.png",
+      "caption": "Price: print, shipping at cost, total; production time; Stripe/Apple Pay note; OSM attribution"
+    },
+    {
+      "file": "11-order-framed.png",
+      "caption": "Framed prints: the sizes RoutePrint lays out, each priced from a fresh vendor quote"
+    },
+    {
+      "file": "12-my-artwork.png",
+      "caption": "My Artwork: saved on the phone, reopen, duplicate, delete, export"
+    },
+    {
+      "file": "13-orders-paid.png",
+      "caption": "Orders: paid (Stripe stand-in) and sent to the vendor once, with what happens next"
+    },
+    {
+      "file": "14-orders-shipped.png",
+      "caption": "Orders: shipped, with the carrier's tracking link (simulated shipment)"
+    },
+    {
+      "file": "15-journey-start.png",
+      "caption": "Journeys: import a GPX file (document picker) or draw a route"
+    },
+    {
+      "file": "16-journey-stats.png",
+      "caption": "Imported GPX: distance, duration, elevation (only if the file has it), start/end names"
+    },
+    {
+      "file": "17-journey-details.png",
+      "caption": "Journey title, activity and units"
+    },
+    {
+      "file": "18-journey-preview.png",
+      "caption": "Journey preview: the route over its real map, with stats from the file"
+    },
+    {
+      "file": "19-settings.png",
+      "caption": "Settings: units, data and licences"
+    },
+    {
+      "file": "20-attribution.png",
+      "caption": "Data and licences: OpenStreetMap attribution, ODbL, what is not included"
+    }
+  ],
+  "errors": [],
+  "osmReplay": {
+    "served": [
+      "search le marais, paris",
+      "overpass high {\"south\":48.84284,\"west\":2.3359646,\"north\":48.877923,\"east\":2.3855194}",
+      "overpass high {\"south\":48.8517292,\"west\":2.3478578,\"north\":48.869034,\"east\":2.3736262}",
+      "reverse 40.769538,-73.972242",
+      "reverse 40.767686,-73.978591",
+      "overpass high {\"south\":40.7453695,\"west\":-74.0135898,\"north\":40.8218807,\"east\":-73.9196886}"
+    ],
+    "misses": []
+  }
+}

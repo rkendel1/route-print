@@ -15,6 +15,9 @@ import { createRequire } from "node:module";
 import { startDev } from "@feltdb/feltkit/server";
 import { bundle } from "./bundle.mts";
 import { startReplay } from "./replay-osm.mts";
+import { ProdigiSimulator, serveSimulator, type SimulatedProduct } from "@appport/prodigi/testing";
+import { StorageStandIn, StripeStandIn, standInEnvironment } from "@feltdb/commerce/testing";
+import { PRODUCTS } from "../../shared/catalog.ts";
 
 // The container's preinstalled Playwright (require()-able from anywhere); not a dependency of this project, so typed here.
 interface Locator { all(): Promise<Locator[]>; boundingBox(): Promise<{ x: number; y: number; width: number; height: number } | null>; first(): Locator; locator(s: string): Locator; click(): Promise<void>; fill(v: string): Promise<void>; count(): Promise<number>; waitFor(o: { state?: string; timeout?: number }): Promise<void> }
@@ -27,7 +30,9 @@ interface Page {
   getByText(t: string | RegExp, o?: { exact?: boolean }): Locator;
   getByRole(r: string, o: { name: string; exact?: boolean }): Locator;
   getByPlaceholder(t: string): Locator;
-  mouse: { wheel(x: number, y: number): Promise<void>; click(x: number, y: number): Promise<void> };
+  evaluate<T>(f: () => T): Promise<T>;
+  route(url: string | RegExp, handler: (route: { request(): { method(): string }; fetch(): Promise<{ status(): number; headers(): Record<string, string>; body(): Promise<Buffer> }>; fulfill(o: { status: number; headers: Record<string, string>; body?: Buffer | string }): Promise<void> }) => Promise<void>): Promise<void>;
+  mouse: { wheel(x: number, y: number): Promise<void>; click(x: number, y: number): Promise<void>; move(x: number, y: number): Promise<void> };
 }
 const { chromium } = createRequire(import.meta.url)("playwright") as {
   chromium: { launch(): Promise<{ newContext(o: object): Promise<{ newPage(): Promise<Page> }>; close(): Promise<void> }> };
@@ -54,6 +59,24 @@ const files = [{ path: "/cache/picked.gpx", text: readFileSync(resolve(ROOT, GPX
 // ---------------------------------------------------------------- OSM replay and the real server
 const osm = await startReplay();
 Object.assign(process.env, { ROUTEPRINT_NOMINATIM_URL: osm.url, ROUTEPRINT_OVERPASS_URL: `${osm.url}/interpreter` });
+// Ordering in TEST MODE: the shared order service against the Prodigi simulator (with the print areas and US costs
+// Prodigi's real sandbox gave, docs/evidence/prodigi-sandbox.json) and Stripe/storage stand-ins. Nothing is charged
+// or printed; the screenshots say so (the app shows its test-mode banner).
+const sandbox = JSON.parse(readFileSync(join(ROOT, "docs/evidence/prodigi-sandbox.json"), "utf8")) as { products: Array<{ product: string; sku: string; printArea: [number, number]; quotes: Record<string, { method: string; vendor: string } | string> }> };
+const SHIP = { Budget: 4.5, Standard: 6.95, Express: 14.95, Overnight: 29.95 } as const;
+const simProducts: SimulatedProduct[] = PRODUCTS.map((p) => {
+  const real = sandbox.products.find((x) => x.product === p.id)!;
+  const us = real.quotes.US as { method: keyof typeof SHIP; vendor: string };
+  const attrs = Object.fromEntries(Object.entries(p.source.attributes).map(([k, v]) => [k, [v]]));
+  return { sku: p.source.sku, dimensions: { width: p.size.widthIn, height: p.size.heightIn, units: "in" as const }, attributes: attrs, variants: [{ attributes: p.source.attributes, shipsTo: ["US", "CA", "GB", "AU", "IE", "DE", "FR", "NL"], area: real.printArea }], cost: Math.max(1, Number(us.vendor.slice(1)) - SHIP[us.method]), fulfillmentCountry: "US" };
+});
+const sim = new ProdigiSimulator({ products: simProducts });
+const prodigi = await serveSimulator(sim);
+const stripe = new StripeStandIn();
+const storage = new StorageStandIn();
+await stripe.start();
+await storage.start();
+Object.assign(process.env, standInEnvironment(stripe, storage, "https://route-print.fly.dev/"), { PRODIGI_API_KEY: sim.apiKey, PRODIGI_ENV: "sandbox", PRODIGI_BASE_URL: prodigi.url });
 rmSync(join(ROOT, ".feltkit/development"), { recursive: true, force: true });
 const dev = await startDev({ projectDir: ROOT, port: DEV_PORT, logger: { info() {}, warn() {}, error: (...a: unknown[]) => console.error(...a), debug() {} } as never });
 const BASE = `http://localhost:${DEV_PORT}`;
@@ -88,6 +111,14 @@ const app = await context.newPage();
 const errors: string[] = [];
 const steps: Array<{ file: string; caption: string }> = [];
 app.on("pageerror", (e) => errors.push(e.message));
+// The phone uploads straight to the storage bucket's presigned URL. A browser (this harness only) also needs CORS
+// headers from the bucket, which a real bucket is configured to send; the local storage stand-in is given them here.
+const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,PUT,DELETE", "access-control-allow-headers": "content-type" };
+await app.route(new RegExp(`^${storage.config.endpoint.replace(/[.]/g, "\\.")}/`), async (route) => {
+  if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
+  const res = await route.fetch();
+  await route.fulfill({ status: res.status(), headers: { ...res.headers(), ...CORS }, body: await res.body() });
+});
 app.on("dialog", (d) => (errors.push(`dialog: ${d.message()}`), void d.dismiss()));
 
 async function shot(name: string, caption: string) {
@@ -161,13 +192,41 @@ try {
   await tap("Save");
   await tap("Order a print");
   await waitText("Order a print");
-  await shot("order", "Order a print: the integration point for the commerce layer (no checkout here)");
+  await waitText(/^Pay \$/, 60_000);
+  await shot("order", "Order a print (test mode): product, live price from the shared order service, RoutePrint's quality check");
+  await app.mouse.move(195, 500);
+  await app.mouse.wheel(0, 1400);
+  await shot("order-price", "Price: print, shipping at cost, total; production time; Stripe/Apple Pay note; OSM attribution");
+  await app.mouse.wheel(0, -1400);
+  await tap("Framed");
+  await waitText(/^Pay \$/, 60_000);
+  await shot("order-framed", "Framed prints: the sizes RoutePrint lays out, each priced from a fresh vendor quote");
+  await tap("Poster");
+  await waitText(/^Pay \$/, 60_000);
+  const payText = await app.evaluate(() => [...document.querySelectorAll("*")].map((e) => (e as HTMLElement).innerText).find((s) => /^Pay \$[\d.]+$/.test(s ?? "")) ?? "");
+  await press("button", payText);
+  // start → the composition uploaded → checkout: the server renders the map at the vendor's print area, then Stripe.
+  for (let i = 0; i < 240 && stripe.sessions.size === 0; i++) await sleep(500);
+  if (stripe.sessions.size === 0) {
+    await app.screenshot({ path: join(OUT, "pay-debug.png") });
+    const shown = await app.evaluate(() => document.body.innerText.split("\n").filter((l) => /fail|error|couldn|isn't|Upload|Starting|Sending|Drawing|Pay/i.test(l)).join(" | "));
+    throw new Error(`checkout was not created; screen ends: ${shown}`);
+  }
+  const session = [...stripe.sessions.values()][0]!;
+  stripe.pay(session.id);
 
   for (let i = 0; i < 8 && (await onScreen("button", "Back")); i++) await back();
   await press("tab", "My Artwork");
   await shot("my-artwork", "My Artwork: saved on the phone, reopen, duplicate, delete, export");
   await press("tab", "Orders");
-  await shot("orders", "Orders tab: the shell the commerce layer fills");
+  await tap("Refresh");
+  await waitText(/Sent to the printer|being made|printer/i, 60_000).catch(() => {});
+  await shot("orders-paid", "Orders: paid (Stripe stand-in) and sent to the vendor once, with what happens next");
+  const vendor = [...sim.orders.values()][0];
+  if (vendor) sim.advance(vendor.id, "shipped");
+  await tap("Refresh");
+  await waitText("Track it", 30_000).catch(() => {});
+  await shot("orders-shipped", "Orders: shipped, with the carrier's tracking link (simulated shipment)");
   await press("tab", "Create");
   await tap("Journeys");
   await shot("journey-start", "Journeys: import a GPX file (document picker) or draw a route");
