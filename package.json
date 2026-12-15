@@ -1,0 +1,38 @@
+{
+  "name": "route-print",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "feltkit dev",
+    "build": "feltkit build",
+    "start": "feltkit start",
+    "test": "feltkit test",
+    "inspect": "feltkit inspect",
+    "typecheck": "tsc --noEmit",
+    "build:ios": "feltkit build ios",
+    "typecheck:native": "node scripts/typecheck-native.mjs",
+    "fonts": "node --import tsx scripts/build-fonts.mts",
+    "evidence": "NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node --import tsx scripts/real-data.mts",
+    "screenshots": "node --import tsx scripts/screens/run.mts"
+  },
+  "dependencies": {
+    "@feltdb/feltkit": "0.6.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/opentype.js": "^1.3.10",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "esbuild": "0.28.2",
+    "opentype.js": "^1.3.4",
+    "pngjs": "^7.0.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}
