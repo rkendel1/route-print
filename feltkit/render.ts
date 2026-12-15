@@ -1,7 +1,7 @@
 /// <reference types="node" />
 /**
  * Print files: a saved composition rendered at full print resolution with the shared engine, the PNG made by the
- * strip rasteriser (feltkit/render/), stored in the files service. This is the function the commerce layer calls to
+ * strip rasteriser (@feltdb/raster), stored in the files service. This is the function the commerce layer calls to
  * get a print file for an order (native/order/README.md): `render:print` with the product's size and ppi. Server-side
  * code renders directly with renderComposition (feltkit/render/composition.ts).
  */

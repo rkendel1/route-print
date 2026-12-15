@@ -17,7 +17,7 @@ import { pageInches, printSize, type PrintArea } from "../../shared/geo/print.js
 import { renderArea } from "../../shared/geo/render.js";
 import type { QualityReport } from "../../shared/geo/quality.js";
 import { loadArea, type ActionCtx } from "../geo.js";
-import { renderPng } from "./png.js";
+import { renderPng } from "@feltdb/raster";
 
 export interface RenderCompositionOptions {
   /** Exact output pixels. Their aspect must match the page (±1 %); inches default to the composition's page size. */

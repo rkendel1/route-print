@@ -19,7 +19,7 @@ import { printArea, printSize } from "../shared/geo/print.ts";
 import { renderArea } from "../shared/geo/render.ts";
 import { STYLES, type StyleId } from "../shared/geo/styles.ts";
 import { journeyStats } from "../shared/geo/stats.ts";
-import { renderPng } from "../feltkit/render/png.ts";
+import { renderPng } from "@feltdb/raster";
 import { log, osm, ROOT } from "./lib/osm-live.mts";
 import { OVERTURE_RELEASE, overtureArea, readRows, toGeom, type OvertureIndex, type OvertureRow, type ReadStats } from "../shared/mapdata/overture.ts";
 import { readFileSync } from "node:fs";

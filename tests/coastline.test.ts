@@ -4,7 +4,7 @@ import { PNG } from "pngjs";
 import { landAndSea, mergeChains } from "../shared/geo/coastline.js";
 import { signedArea } from "../shared/geo/clip.js";
 import { areaFor, compose } from "../shared/geo/index.js";
-import { renderPng } from "../feltkit/render/png.js";
+import { renderPng } from "@feltdb/raster";
 import { CENTER, syntheticComposition, syntheticGeo } from "./fixtures.js";
 
 const R = { x0: 0, y0: 0, x1: 100, y1: 100 };

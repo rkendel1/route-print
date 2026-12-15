@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { PNG } from "pngjs";
 import { areaFor, compose, compositionExtent, frameAspect, journeyComposition, pageLayout, PRINT_SIZES, printArea, renderArea, sceneToSvg, STYLE_IDS, ATTRIBUTION, type Composition, type Orientation } from "../shared/geo/index.js";
 import { latFromY, lonFromX, mercX, mercY } from "../shared/geo/mercator.js";
-import { renderPng } from "../feltkit/render/png.js";
+import { renderPng } from "@feltdb/raster";
 import { CENTER, syntheticComposition, syntheticGeo } from "./fixtures.js";
 
 const sha = (b: string | Buffer) => createHash("sha256").update(b).digest("hex");

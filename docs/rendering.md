@@ -29,7 +29,7 @@ same pixel area, it produces the same scene, the same SVG text and the same PNG 
    where the file is printed.
 6. **Output.**
    - SVG (`svg.ts`): physical inches, integer-exact relative path data, and the extent in `<desc>`.
-   - PNG (`feltkit/render/raster.ts`, `png.ts`): a signed-area accumulation rasteriser with exact coverage
+   - PNG (`@feltdb/raster`, extracted from this app into FeltKit's packages/raster): a signed-area accumulation rasteriser with exact coverage
      anti-aliasing and nonzero/even-odd fills. Strokes are drawn as unions of quads and round joins.
      - It works in strips of 128 rows, streamed into zlib with fixed 64 KiB IDAT chunks and a pHYs chunk carrying the
        print ppi.
