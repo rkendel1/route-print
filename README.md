@@ -1,7 +1,7 @@
 # RoutePrint
 
-**Turn the places that matter into art.** RoutePrint is a native mobile app (iOS and Android, built with FeltKit and
-Expo) that makes print-ready map artwork:
+**Turn the places that matter into art.** RoutePrint is a web app (the default) and a React Native app (iOS and Android,
+built with FeltKit and Expo), from one set of screens. It makes print-ready map artwork:
 
 - **Places.** A city, neighbourhood, landmark or address, drawn from its real streets, water, parks and coastline.
 - **Journeys.** A run, ride, hike or trip from a GPX file, or drawn by tapping points, laid over its real map.
@@ -18,7 +18,7 @@ Map data © OpenStreetMap contributors, available under the Open Database Licens
 
 | Path | What |
 |---|---|
-| `native/` | **The app.** Expo / React Native screens (`App.tsx`), tabs Create · My Artwork · Orders · Settings. `native.json` declares the native modules (react-native-svg, safe-area, expo-file-system, expo-document-picker, expo-sharing). |
+| `native/` | **The app**, for web, iOS and Android. React Native screens (`App.tsx`), tabs Create · My Artwork · Orders · Settings. `native.json` declares the native modules (react-native-svg, safe-area, expo-file-system, expo-document-picker, expo-sharing). |
 | `native/screens/` | Create; Place flow (search → results → adjust → style → text → preview); Journey flow (GPX import via the document picker, or draw → details and stats → style → preview); My Artwork; Settings and Data & licences. |
 | `native/MapView.tsx` | The map view: the engine's scene drawn with react-native-svg, with pan, pinch, +/−, nudge buttons and tap-to-draw. |
 | `native/order/` | Order a print and the Orders tab, on the shared order service (docs/ordering.md). |
@@ -30,7 +30,7 @@ Map data © OpenStreetMap contributors, available under the Open Database Licens
 | `scripts/real-data.mts` | Real-data evidence against live OSM (`npm run evidence`), not part of `npm test`. |
 | `scripts/screens/` | Screenshot harness: the real native screens on react-native-web, against the real server (`npm run screenshots`). |
 | `docs/` | `licensing.md`, `rendering.md`, `evidence/`, `samples/`, `screenshots/`. |
-| `src/`, `index.html` | A one-page web placeholder. The product is the native app; the web side exists only for development. |
+| `src/`, `index.html`, `vite.config.ts` | The web target: the host for `native/App.tsx` on react-native-web, and browser versions of the native modules in `src/web/` (IndexedDB for saved files, the file dialog, downloads). Platform-specific code in `native/` uses `.web.ts` files. |
 
 ## Running
 
@@ -39,8 +39,11 @@ npm install
 npm test                  # feltkit test: engine, GPX, stats, projection, rendering, coastline, quality, server
 npm run typecheck         # server, engine, scripts
 npm run typecheck:native  # native screens, with native.json modules
-npm run build:ios         # feltkit build ios: generates the Expo project, typechecks, bundles Hermes
-npm run dev               # FeltKit dev server (the app connects to it; simulator: localhost:3000)
+npm run dev               # the web app and FeltKit server at localhost:3000 (the iOS simulator connects here too)
+npm run build             # production: the web app (dist/client) and the server
+npm start                 # serve the production build
+npm run build:ios         # React Native, iOS: generates the Expo project, typechecks, bundles Hermes
+npm run build:android     # React Native, Android
 ```
 
 Optional checks:

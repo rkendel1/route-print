@@ -2,8 +2,10 @@
 import { StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { coordinatesText } from "../../shared/geo/composition";
 import { TYPOGRAPHY, type TypographyId } from "../../shared/geo/styles";
+import { useDesktop } from "../layout";
+import { Poster, posterWidth } from "../MapView";
 import { useNav } from "../nav";
-import { updateDraft, useDraft } from "../state";
+import { updateDraft, useArea, useDraft } from "../state";
 import { C } from "../theme";
 import { Chip, Header, Note, PrimaryButton, Screen, Section } from "../ui";
 
@@ -19,12 +21,14 @@ function Field({ label, value, onChange, placeholder }: { label: string; value: 
 export function TextScreen() {
   const nav = useNav();
   const c = useDraft();
+  const a = useArea();
+  const desktop = useDesktop();
   if (!c) return null;
   const set = (k: keyof typeof c.text) => (v: string) => updateDraft((d) => ({ ...d, text: { ...d.text, [k]: v } }));
   return (
     <View style={{ flex: 1 }}>
       <Header title="Text" subtitle={c.text.title} />
-      <Screen footer={<PrimaryButton label="Preview" onPress={() => nav.push({ name: "preview" })} />}>
+      <Screen visual={desktop ? (size) => <Poster c={c} geo={a.geo} width={posterWidth(c, size)} /> : undefined} footer={<PrimaryButton label="Preview" onPress={() => nav.push({ name: "preview" })} />}>
         <Section title="Words">
           <Field label="Title" value={c.text.title} onChange={set("title")} />
           <Field label="Subtitle" value={c.text.subtitle} onChange={set("subtitle")} placeholder={c.mode === "place" ? "e.g. the country" : "e.g. Sunday long run"} />

@@ -66,6 +66,12 @@ export interface SvgHandle {
   toDataURL(callback: (base64: string) => void, options?: { width: number; height: number }): void;
 }
 
+/** The width at which `c`'s whole page fits inside `size`. */
+export function posterWidth(c: Composition, size: { width: number; height: number }): number {
+  const page = pageInches(printSize(c.sizeId), c.orientation);
+  return Math.floor(Math.min(size.width, (size.height * page.widthIn) / page.heightIn));
+}
+
 export function Poster({ c, geo, width, svgRef }: { c: Composition; geo: GeoData | null; width: number; svgRef?: Ref<SvgHandle> }) {
   const scene = useScene(c, geo, width);
   if (!scene) return <View style={{ width, height: width * 1.33, backgroundColor: C.line }} />;

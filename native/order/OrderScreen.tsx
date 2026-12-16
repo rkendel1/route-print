@@ -8,7 +8,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useAction, useQueryState, type ResultOf } from "@feltdb/feltkit/native";
 import { api } from "../../feltkit/_generated/api";
-import { Poster } from "../MapView";
+import { useDesktop } from "../layout";
+import { Poster, posterWidth } from "../MapView";
 import { useArea, useDraft } from "../state";
 import { C } from "../theme";
 import { Chip, Header, Note, PrimaryButton, Screen, Section } from "../ui";
@@ -29,6 +30,7 @@ export function OrderScreen({ compositionId }: { compositionId: string }) {
   const c = useDraft();
   const a = useArea();
   const { width } = useWindowDimensions();
+  const desktop = useDesktop();
   const catalog = useQueryState(api.orders.catalog);
   const offer = useAction(api.orders.offer);
   const start = useAction(api.orders.start);
@@ -87,15 +89,18 @@ export function OrderScreen({ compositionId }: { compositionId: string }) {
     <View style={{ flex: 1 }}>
       <Header title="Order a print" subtitle={info.title} />
       <Screen
+        visual={desktop ? (size) => <Poster c={c} geo={a.geo} width={posterWidth(c, size)} /> : undefined}
         footer={
           cat?.open ? (
             <PrimaryButton label={busy ?? (quote?.total ? `Pay ${quote.total}` : "Pay")} disabled={!!busy || !quote?.available} onPress={() => void pay()} />
           ) : null
         }
       >
-        <View style={{ alignItems: "center", marginVertical: 12 }}>
-          <Poster c={c} geo={a.geo} width={width * 0.5} />
-        </View>
+        {desktop ? null : (
+          <View style={{ alignItems: "center", marginVertical: 12 }}>
+            <Poster c={c} geo={a.geo} width={width * 0.5} />
+          </View>
+        )}
         {catalog.data && !cat?.open ? <Note tone="warn">Ordering isn't available right now. Your artwork is saved.</Note> : null}
         {cat?.test ? <Note tone="warn">Test mode: no real charge is made and nothing is printed.</Note> : null}
         <Section title="Product">

@@ -1,5 +1,6 @@
 /** Small pieces shared by RoutePrint's screens. */
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { useDesktop } from "./layout";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 // @ts-ignore FeltKit's build typecheck cannot see native.json modules; `npm run typecheck:native` checks them.
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -66,11 +67,49 @@ export function Section({ title, children }: { title: string; children: ReactNod
   );
 }
 
-export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+type Size = { width: number; height: number };
+
+/**
+ * A screen's scrolling body and footer. `visual` is the screen's map or poster, drawn to fit the size it is given: on a
+ * phone it is the first thing in the body (at `visualWidth`); on a desktop it fills the left and the rest is a sidebar.
+ */
+export function Screen({ children, footer, visual, visualWidth = 0 }: { children: ReactNode; footer?: ReactNode; visual?: (size: Size) => ReactNode; visualWidth?: number }) {
   const insets = useSafeAreaInsets();
+  const desktop = useDesktop();
+  const [pane, setPane] = useState<Size | null>(null);
+  if (desktop && visual)
+    return (
+      <View style={[styles.fill, { flexDirection: "row" }]}>
+        <View style={styles.stage}>
+          <View style={styles.stageInner} onLayout={(e) => setPane({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
+            {pane ? visual(pane) : null}
+          </View>
+        </View>
+        <View style={styles.sidebar}>
+          <ScrollView style={styles.fill} contentContainerStyle={{ padding: 24 }} keyboardShouldPersistTaps="handled">
+            {children}
+          </ScrollView>
+          {footer ? <View style={styles.footer}>{footer}</View> : null}
+        </View>
+      </View>
+    );
+  if (desktop)
+    return (
+      <View style={styles.fill}>
+        <ScrollView style={styles.fill} contentContainerStyle={[styles.column, { padding: 32 }]} keyboardShouldPersistTaps="handled">
+          {children}
+        </ScrollView>
+        {footer ? (
+          <View style={styles.footer}>
+            <View style={[styles.column, { flexDirection: "row", gap: 10, paddingHorizontal: 32 }]}>{footer}</View>
+          </View>
+        ) : null}
+      </View>
+    );
   return (
     <View style={styles.fill}>
       <ScrollView style={styles.fill} contentContainerStyle={{ padding: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
+        {visual?.({ width: visualWidth, height: Infinity })}
         {children}
       </ScrollView>
       {footer ? <View style={[styles.footer, { paddingBottom: insets.bottom + 10 }]}>{footer}</View> : null}
@@ -94,6 +133,10 @@ export function Attribution() {
 
 export const styles = StyleSheet.create({
   fill: { flex: 1 },
+  stage: { flex: 1, padding: 32, backgroundColor: "#ece8de" },
+  stageInner: { flex: 1, alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  sidebar: { width: 400, backgroundColor: C.paper, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: C.line },
+  column: { width: "100%", maxWidth: 680, alignSelf: "center" },
   header: { backgroundColor: C.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
   headerRow: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 6, paddingBottom: 6 },
   headerTitle: { fontSize: 17, fontWeight: "600", color: C.ink, textAlign: "center" },

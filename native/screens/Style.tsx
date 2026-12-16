@@ -4,7 +4,8 @@ import { type Composition } from "../../shared/geo/composition";
 import { PRINT_SIZES } from "../../shared/geo/print";
 import { STYLES, STYLE_IDS, type StyleId } from "../../shared/geo/styles";
 import { useAreaData } from "../geoData";
-import { Poster } from "../MapView";
+import { useDesktop } from "../layout";
+import { Poster, posterWidth } from "../MapView";
 import { useNav } from "../nav";
 import { updateDraft, useArea, useDraft } from "../state";
 import { C } from "../theme";
@@ -36,14 +37,15 @@ export function StyleScreen() {
   const c = useDraft();
   const a = useArea();
   const { width } = useWindowDimensions();
+  const desktop = useDesktop();
   useAreaData(c);
   if (!c) return null;
-  const cardW = (width - 32 - 12) / 2;
+  const cardW = desktop ? (400 - 52 - 12) / 2 : (width - 32 - 12) / 2;
   const pick = (id: StyleId) => updateDraft((d) => ({ ...d, style: id, typography: STYLES[id].typography, colors: {} }));
   return (
     <View style={{ flex: 1 }}>
       <Header title="Style" subtitle={c.text.title} />
-      <Screen footer={<PrimaryButton label="Next: text" onPress={() => nav.push({ name: "text" })} />}>
+      <Screen visual={desktop ? (size) => <Poster c={c} geo={a.geo} width={posterWidth(c, size)} /> : undefined} footer={<PrimaryButton label="Next: text" onPress={() => nav.push({ name: "text" })} />}>
         <Section title="Style">
           <View style={styles.grid}>
             {STYLE_IDS.map((id) => (

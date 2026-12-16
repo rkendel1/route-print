@@ -12,6 +12,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-cont
 // @ts-ignore see above
 import Svg, { Path } from "react-native-svg";
 import type { NativeAppProps } from "@feltdb/feltkit/native";
+import { useDesktop } from "./layout";
 import { Navigator, type Screen } from "./nav";
 import { OrderScreen, OrdersTab } from "./order/OrderScreen";
 import { AdjustScreen } from "./screens/Adjust";
@@ -74,7 +75,26 @@ const TABS: Array<{ id: Tab; label: string; icon: string }> = [
 function Tabs() {
   const [tab, setTab] = useState<Tab>("create");
   const insets = useSafeAreaInsets();
+  const desktop = useDesktop();
   const body: Record<Tab, ReactNode> = { create: <CreateTab />, artwork: <ArtworkTab />, orders: <OrdersTab />, settings: <SettingsTab /> };
+  if (desktop)
+    return (
+      <View style={{ flex: 1, backgroundColor: C.paper }}>
+        <View style={styles.topbar}>
+          <Text style={styles.brand} onPress={() => setTab("create")}>
+            RoutePrint
+          </Text>
+          <View style={styles.links} accessibilityRole="tablist">
+            {TABS.map((t) => (
+              <Pressable key={t.id} onPress={() => setTab(t.id)} style={[styles.link, tab === t.id && styles.linkOn]} accessibilityRole="tab" accessibilityLabel={t.label} accessibilityState={{ selected: tab === t.id }}>
+                <Text style={[styles.linkLabel, tab === t.id && { color: C.accent, fontWeight: "600" }]}>{t.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+        <View style={{ flex: 1 }}>{body[tab]}</View>
+      </View>
+    );
   return (
     <View style={{ flex: 1, backgroundColor: C.paper }}>
       <View style={{ flex: 1 }}>{body[tab]}</View>
@@ -95,6 +115,12 @@ function Tabs() {
 const styles = StyleSheet.create({
   bar: { flexDirection: "row", backgroundColor: C.card, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, paddingTop: 6 },
   tab: { flex: 1, alignItems: "center", gap: 2 },
+  topbar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", height: 60, paddingHorizontal: 28, backgroundColor: C.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
+  brand: { fontSize: 19, fontWeight: "700", color: C.ink },
+  links: { flexDirection: "row", gap: 4 },
+  link: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 18 },
+  linkOn: { backgroundColor: C.paper },
+  linkLabel: { fontSize: 15, color: C.muted },
   tabLabel: { fontSize: 11, color: C.muted },
   offline: { position: "absolute", left: 12, right: 12, bottom: 90, backgroundColor: "#333", borderRadius: 10, padding: 10 },
   offlineText: { color: "#fff", fontSize: 13, textAlign: "center" },

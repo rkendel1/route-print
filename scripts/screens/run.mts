@@ -231,8 +231,8 @@ try {
   await press("tab", "Create");
   await tap("Journeys");
   await shot("journey-start", "Journeys: import a GPX file (document picker) or draw a route");
-  await press("button", "Import GPX");
-  await waitText("Facts from your data");
+  await press("button", "Add my activity");
+  await waitText("Your journey in numbers");
   await mapLoaded();
   await sleep(1500);
   await shot("journey-stats", "Imported GPX: distance, duration, elevation (only if the file has it), start/end names");

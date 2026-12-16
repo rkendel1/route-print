@@ -11,6 +11,7 @@
     "inspect": "feltkit inspect",
     "typecheck": "tsc --noEmit",
     "build:ios": "feltkit build ios",
+    "build:android": "feltkit build android",
     "typecheck:native": "node scripts/typecheck-native.mjs",
     "fonts": "node --import tsx scripts/build-fonts.mts",
     "evidence": "NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node --import tsx scripts/real-data.mts",
@@ -24,7 +25,8 @@
     "hyparquet": "^1.35.1",
     "hyparquet-compressors": "^1.1.5",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "scripts": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "26.6.6",
@@ -36,6 +38,9 @@
     "esbuild": "0.28.2",
     "opentype.js": "^1.3.4",
     "pngjs": "^7.0.0",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "0.21.2",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vite": "8.3.8"

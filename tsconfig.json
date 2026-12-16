@@ -14,5 +14,5 @@
     "types": ["node", "vite/client"]
   },
   "include": ["src", "feltkit", "tests", "shared", "scripts", "vite.config.ts"],
-  "exclude": ["scripts/screens/entry.tsx", "scripts/screens/shims"]
+  "exclude": ["src/main.tsx", "src/web", "scripts/screens/entry.tsx", "scripts/screens/shims"]
 }

@@ -6,6 +6,8 @@ import { formatDistance } from "../../shared/geo/format";
 import type { Detail } from "../../shared/geo/osm";
 import { journeyStats } from "../../shared/geo/stats";
 import { useAreaData } from "../geoData";
+import { pageLayout } from "../../shared/geo/composition";
+import { useDesktop } from "../layout";
 import { InteractiveMap } from "../MapView";
 import { useNav } from "../nav";
 import { updateDraft, useArea, useDraft, useSettings } from "../state";
@@ -23,6 +25,7 @@ export function AdjustScreen({ draw }: { draw?: boolean }) {
   const a = useArea();
   const { units } = useSettings();
   const { width } = useWindowDimensions();
+  const desktop = useDesktop();
   const { reload } = useAreaData(c);
   const [, force] = useState(0);
   if (!c) return null;
@@ -34,6 +37,13 @@ export function AdjustScreen({ draw }: { draw?: boolean }) {
     <View style={{ flex: 1 }}>
       <Header title={draw ? "Draw your route" : "Choose the area"} subtitle={c.text.title} />
       <Screen
+        visualWidth={width - 32}
+        visual={(size) => {
+          const { frame } = pageLayout(c);
+          // Leave room under the map for its zoom and move buttons.
+          const w = Math.floor(Math.min(size.width, ((size.height - 56) * frame.w) / frame.h));
+          return <InteractiveMap c={c} geo={a.geo} width={w} onChange={setView} onTap={addPoint} loading={a.loading} />;
+        }}
         footer={
           <>
             {draw ? <PrimaryButton secondary label="Undo point" onPress={undo} disabled={!points.length} /> : null}
@@ -41,7 +51,6 @@ export function AdjustScreen({ draw }: { draw?: boolean }) {
           </>
         }
       >
-        <InteractiveMap c={c} geo={a.geo} width={width - 32} onChange={setView} onTap={addPoint} loading={a.loading} />
         <Attribution />
         {a.error ? (
           <Note tone="bad">
@@ -50,8 +59,8 @@ export function AdjustScreen({ draw }: { draw?: boolean }) {
         ) : null}
         <Note>
           {draw
-            ? `Tap the map to add points along your route (${points.length} so far, ${formatDistance(journeyStats([points]).distanceM, units)}). Drag to move, pinch or use +/− to zoom.`
-            : `Drag to move, pinch or use +/− to zoom. About ${formatDistance(groundSpan(c), units)} across.`}
+            ? `${desktop ? "Click" : "Tap"} the map to add points along your route (${points.length} so far, ${formatDistance(journeyStats([points]).distanceM, units)}). Drag to move, ${desktop ? "" : "pinch or "}use +/− to zoom.`
+            : `Drag to move, ${desktop ? "" : "pinch or "}use +/− to zoom. About ${formatDistance(groundSpan(c), units)} across.`}
         </Note>
         <Section title="Map detail">
           <View style={{ flexDirection: "row", flexWrap: "wrap" }}>

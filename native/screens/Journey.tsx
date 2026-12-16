@@ -55,7 +55,7 @@ export function JourneyStartScreen() {
     const r = await DocumentPicker.getDocumentAsync({ type: ["application/gpx+xml", "application/xml", "text/xml", "application/octet-stream", "*/*"], copyToCacheDirectory: true, multiple: false });
     if (r.canceled || !r.assets?.[0]) return;
     const asset = r.assets[0];
-    if (asset.size && asset.size > MAX_GPX_BYTES) return setError(`This file is larger than ${MAX_GPX_BYTES / 1024 / 1024} MB.`);
+    if (asset.size && asset.size > MAX_GPX_BYTES) return setError("That file is too big for us to open. You can draw your route below instead.");
     setBusy(true);
     try {
       const text = await new File(asset.uri).text();
@@ -69,7 +69,7 @@ export function JourneyStartScreen() {
       area.set({ geo: null, packed: null, loading: true, error: null });
       nav.push({ name: "journeyReview" });
     } catch (e) {
-      setError(e instanceof GpxError ? e.message : `This file could not be read: ${e instanceof Error ? e.message : String(e)}`);
+      setError("We couldn’t find a route in that file. Try downloading the activity again, or draw your route below.");
     } finally {
       setBusy(false);
     }
@@ -84,14 +84,14 @@ export function JourneyStartScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <Header title="Journeys" subtitle="A route that matters, on its real map" />
+      <Header title="Journeys" subtitle="Make a poster of somewhere you’ve been" />
       <Screen>
-        <Section title="From a GPX file">
-          <PrimaryButton label={busy ? "Reading…" : "Import GPX"} onPress={importGpx} disabled={busy} />
-          <Note>From Strava, Garmin, Komoot, a watch or any app that exports GPX: tracks, routes or waypoints, with time and elevation if the file has them. Up to 25 MB.</Note>
+        <Section title="I tracked it">
+          <PrimaryButton label={busy ? "Adding your route…" : "Add my activity"} onPress={importGpx} disabled={busy} />
+          <Note>Download the activity from Strava, Garmin or whichever app you used, then choose it here. We’ll draw your route and fill in your distance and time.</Note>
           {error ? <Note tone="bad">{error}</Note> : null}
         </Section>
-        <Section title="Or draw it">
+        <Section title="I’ll draw it">
           <View style={{ flexDirection: "row", gap: 10 }}>
             <TextInput value={q} onChangeText={setQ} placeholder="Where does it start?" onSubmitEditing={async () => setPlaces((await search.run({ q: q.trim() })).places)} style={styles.input} returnKeyType="search" accessibilityLabel="Where the route starts" />
           </View>
@@ -104,7 +104,7 @@ export function JourneyStartScreen() {
               </Text>
             </Pressable>
           ))}
-          <Note>Tap the map to place your route's points. Lines between points are straight: RoutePrint has no routing service (see Settings → Data and licences).</Note>
+          <Note>Find where it started, then tap along the way you went. Add a tap at each turn and your line will follow the streets.</Note>
         </Section>
       </Screen>
     </View>
@@ -159,17 +159,15 @@ export function JourneyReviewScreen() {
           />
         }
       >
-        <Section title="Facts from your data">
+        <Section title="Your journey in numbers">
           <View style={styles.card}>
             {row("Distance", formatDistance(stats.distanceM, units))}
-            {row("Elevation gain", stats.gainM === null ? "not in this file" : `+${formatElevation(stats.gainM, units)}`)}
-            {row("Time", stats.durationS === null ? "not in this file" : formatDuration(stats.durationS))}
-            {row("Date", stats.startTime ? formatDate(stats.startTime) : "not in this file")}
+            {row("Elevation gain", stats.gainM === null ? "Not recorded" : `+${formatElevation(stats.gainM, units)}`)}
+            {row("Time", stats.durationS === null ? "Not recorded" : formatDuration(stats.durationS))}
+            {row("Date", stats.startTime ? formatDate(stats.startTime) : "Not recorded")}
             {row("Start", names.start ?? `${stats.start!.lat.toFixed(4)}, ${stats.start!.lon.toFixed(4)}`)}
             {row("Destination", names.end ?? `${stats.end!.lat.toFixed(4)}, ${stats.end!.lon.toFixed(4)}`)}
-            {row("Points", String(stats.pointCount))}
           </View>
-          <Note>Distance is measured along every point of the track; elevation gain counts climbs of 3 m or more, so GPS jitter is not counted as climbing.</Note>
         </Section>
         <Section title="Title">
           <TextInput value={c.text.title} onChangeText={(v) => updateDraft((d) => ({ ...d, text: { ...d.text, title: v } }))} style={styles.input} accessibilityLabel="Title" />

@@ -52,7 +52,7 @@ export function AttributionScreen() {
           <Text style={styles.p}>A print is a “Produced Work” under the ODbL: you may sell and share it, and it must credit OpenStreetMap, as it does.</Text>
         </Section>
         <Section title="Not included">
-          <Text style={styles.p}>No routing service: a drawn journey joins your points with straight lines. No elevation model: topographic styles and elevation for drawn routes are not available. Elevation and time come only from your GPX file.</Text>
+          <Text style={styles.p}>No routing service: a drawn journey joins your points with straight lines. No elevation model: topographic styles and elevation for drawn routes are not available. Elevation and time come only from an activity you recorded.</Text>
         </Section>
         <Section title="Typefaces">
           <Text style={styles.p}>Montserrat, Playfair Display, Cormorant Garamond and Space Mono, under the SIL Open Font License 1.1.</Text>

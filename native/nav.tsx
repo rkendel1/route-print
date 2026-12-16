@@ -5,6 +5,7 @@
  * Kept here, in ~150 lines, instead of adding a navigation library and its native modules.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useHostHistory } from "./history";
 import { Animated, BackHandler, Easing, PanResponder, StyleSheet, View, useWindowDimensions, type GestureResponderHandlers } from "react-native";
 
 export type Screen =
@@ -106,6 +107,8 @@ export function Navigator({ render, children }: { render(screen: Screen): ReactN
     },
     [push],
   );
+
+  useHostHistory(stack.length, back);
 
   // Android's back button goes back a screen; on the first screen it leaves the app as usual.
   useEffect(() => {

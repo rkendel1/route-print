@@ -13,7 +13,7 @@ import { pageInches, printArea, printSize } from "../../shared/geo/print";
 import { checkQuality, type QualityReport } from "../../shared/geo/quality";
 import { compose } from "../../shared/geo/scene";
 import { useAreaData } from "../geoData";
-import { Poster, type SvgHandle } from "../MapView";
+import { Poster, posterWidth, type SvgHandle } from "../MapView";
 import { useNav } from "../nav";
 import { saveArtwork } from "../storage";
 import { area, updateDraft, useArea, useDraft, useSettings } from "../state";
@@ -74,6 +74,8 @@ export function PreviewScreen() {
     <View style={{ flex: 1 }}>
       <Header title="Preview" subtitle={`${size.label} · ${c.orientation}`} />
       <Screen
+        visualWidth={width - 64}
+        visual={(area) => <Poster c={c} geo={a.geo} width={area.height === Infinity ? area.width : posterWidth(c, area)} svgRef={svg} />}
         footer={
           <>
             <PrimaryButton secondary label={saved ? "Saved ✓" : "Save"} onPress={save} />
@@ -81,7 +83,6 @@ export function PreviewScreen() {
           </>
         }
       >
-        <Poster c={c} geo={a.geo} width={width - 64} svgRef={svg} />
         <Attribution />
         {a.loading ? <Note>Loading OpenStreetMap data…</Note> : null}
         {a.error ? <Note tone="bad">{a.error}</Note> : null}

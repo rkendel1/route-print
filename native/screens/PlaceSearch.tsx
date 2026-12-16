@@ -7,6 +7,7 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, Vi
 import { useAction } from "@feltdb/feltkit/native";
 import { api } from "../../feltkit/_generated/api";
 import { newId, placeComposition, type PlaceRef } from "../../shared/geo/composition";
+import { useDesktop } from "../layout";
 import { useNav } from "../nav";
 import { area, draft } from "../state";
 import { C } from "../theme";
@@ -14,6 +15,7 @@ import { Header, Note, PrimaryButton } from "../ui";
 
 export function PlaceSearchScreen() {
   const nav = useNav();
+  const desktop = useDesktop();
   const search = useAction(api.geo.search);
   const [q, setQ] = useState("");
   const [results, setResults] = useState<PlaceRef[] | null>(null);
@@ -36,7 +38,7 @@ export function PlaceSearchScreen() {
   return (
     <View style={{ flex: 1 }}>
       <Header title="Find a place" subtitle="City, neighbourhood, landmark or address" />
-      <View style={styles.bar}>
+      <View style={[styles.bar, desktop && [styles.column, { paddingTop: 32 }]]}>
         <TextInput value={q} onChangeText={setQ} onSubmitEditing={run} placeholder="e.g. Le Marais, Paris" returnKeyType="search" autoFocus style={styles.input} accessibilityLabel="Place to search" />
         <PrimaryButton label="Search" onPress={run} disabled={search.running || q.trim().length < 2} />
       </View>
@@ -45,7 +47,7 @@ export function PlaceSearchScreen() {
       <FlatList
         data={results ?? []}
         keyExtractor={(p) => `${p.osmType}${p.osmId}`}
-        contentContainerStyle={{ padding: 16 }}
+        contentContainerStyle={[{ padding: 16 }, desktop && styles.column]}
         ListEmptyComponent={results && !search.running ? <Note>No places found. Try adding the city or country.</Note> : undefined}
         renderItem={({ item }) => (
           <Pressable onPress={() => choose(item)} style={({ pressed }) => [styles.row, pressed && { opacity: 0.6 }]} accessibilityRole="button">
@@ -65,6 +67,7 @@ export function PlaceSearchScreen() {
 }
 
 const styles = StyleSheet.create({
+  column: { width: "100%", maxWidth: 680, alignSelf: "center" },
   bar: { flexDirection: "row", gap: 10, padding: 16, paddingBottom: 4, alignItems: "center" },
   input: { flex: 3, minWidth: 0, backgroundColor: C.card, borderRadius: 12, borderWidth: 1, borderColor: C.line, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: C.ink },
   row: { backgroundColor: C.card, borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: StyleSheet.hairlineWidth, borderColor: C.line },
